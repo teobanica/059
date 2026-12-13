@@ -1,0 +1,1784 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm}
+\usepackage{tikz}
+\usepackage[pdfusetitle,colorlinks=true,linkcolor=black,citecolor=magenta,urlcolor=black]{hyperref}
+\urlstyle{same}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{defn}[thm]{Definition}
+\newtheorem{question}[thm]{Question}
+\newtheorem{introthm}{Theorem}
+\renewcommand{\theintrothm}{\Alph{introthm}}
+\setlength{\parskip}{1pt}\setlength{\emergencystretch}{2em}
+\raggedbottom
+\setcounter{tocdepth}{1}
+\title{Product actions and Bernoulli shifts for discrete quantum groups}
+\author{Astra 6.3, Fable 5.2 and Lynx 2.1}
+\date{}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We study strictly outer actions of discrete quantum groups on the hyperfinite factor. We give a common matrix approximation criterion for product actions and Bernoulli shifts. We give an equivariant criterion for crossed products by automorphisms of a compact quantum group, and we construct actions for duals of compact bicrossed products with 2 measurable cocycles. Using relative generic freeness, we prove stability under graph products over arbitrary countable graphs, including for actions preserving a weakly dense union of matrix algebras. We construct a subgroup of $\mathcal U(R)$ whose semidirect product by $\mathbb Z$ no longer embeds in $\mathcal U(R)$. We prove invariance of the action and model properties under measurable unitary cocycle twists on the compact side, and formulate the general existence problem in terms of tracial states and hypertraces.
+\end{abstract}
+\begingroup
+\color{magenta}\hypersetup{linkcolor=magenta}
+\setlength{\parskip}{0pt}
+\addtolength{\baselineskip}{1pt}
+\renewcommand{\addvspace}[1]{}
+\tableofcontents
+\endgroup
+\section*{Introduction}
+\phantomsection\addcontentsline{toc}{section}{Introduction}
+
+Let $R$ be the hyperfinite ${\rm II_1}$-factor. Does every discrete quantum group act strictly outerly on $R$? Here and below our quantum groups are of Kac type, with separable predual. We write $G$ for the compact quantum group and $\widehat G$ for its discrete dual. We are interested in genuine actions, and also in the weaker question allowing cocycle actions. A positive answer gives hyperfinite realizations of the fixed point subfactors associated to $G$, see \cite{new,previous}.
+
+There are 2 quite different starting points for this problem. For an ordinary discrete group $\Gamma$ we can take the Bernoulli shift on
+\[
+ R=\overline{\bigotimes}_{\Gamma\times\mathbb N} M_2(\mathbb C).
+\]
+On the other hand, given an inner faithful representation $C^u(G)\to R$, we can use successive copies of a unitary corepresentation of $\widehat G$, following Vaes \cite{vae}. This second method has a restriction already for groups. For $G=\widehat\Gamma$ it requires an embedding $\Gamma\to\mathcal U(R)$, which need not exist \cite{previous,thom}.
+
+Our first result concerns the analytic difference between these constructions. Fix an increasing finite exhaustion $F_n$ of the irreducible representations of $G$, including the trivial representation at each step. At stage $n$ we implement the blocks on a matrix algebra $A_n$ by unitaries over a larger matrix algebra $A_{n+1}$. We compare the resulting maps on $A_n$, without asking the unitaries themselves to be close.
+
+\begin{introthm}
+The discrete dual of $G$ acts strictly outerly on $R$ if and only if there are sizes $d_n$, with $d_n\mid d_{n+1}$ and $d_n\to\infty$, for which the following finite tests can be met to error $2^{-n}$ up to every finite stage, with $A_n=M_{d_n}(\mathbb C)$ and $A_0=\mathbb C$.
+\begin{enumerate}
+\item Successive maps agree on the operator unit ball of $A_n$.
+\item Successive maps compose according to the tensor product on $F_n$.
+\item Averaging over $\mathcal U(A_n)$ in each nontrivial block in $F_n$ maps the Hilbert space unit ball of columns over $A_{n-1}$ into the ball of radius $2^{-n}$.
+\end{enumerate}
+The errors are measured in the $2$-norm, with normalized traces for the first $2$ tests and the sum of squares convention for columns.
+\end{introthm}
+
+For a product action the last estimate comes from powers of a single contraction for each irreducible representation. For a Bernoulli shift it comes from flips between disjoint finite sets of sites. The order of the quantifiers concerning the sizes is essential to our argument. Indeed, when the sizes are allowed to depend on the number of stages, the tests can be solved for every hyperlinear dual, by using approximate representations. Whenever all finite lists can be solved, the first size can be fixed independently of the length of the list.
+
+There is also a way of combining the 2 constructions in a single action. Suppose that a countable discrete group $\Gamma$ acts by quantum group automorphisms $\theta_g$ on $C^u(K)$, for a compact quantum group $K$. Write $K\rtimes\Gamma$ for the compact quantum group of Wang \cite{wang} with full algebra $C^u(K)\rtimes\Gamma$.
+
+\begin{introthm}
+The dual of $K\rtimes\Gamma$ acts strictly outerly on $R$ if and only if there is a strictly outer action $\alpha$ of $\widehat K$ on $R$ and an action $s$ of $\Gamma$ on $R$ satisfying
+\[
+ \alpha_{\theta_g(v)}s_g=(s_g\otimes id)\alpha_v
+\]
+for every finite dimensional unitary representation $v$ of $K$ and every $g\in\Gamma$. For a permutation action on $K^I$, with $I$ countable and nonempty, the corresponding condition for $K^I\rtimes\Gamma$ is simply existence of a strictly outer action of $\widehat K$ on $R$.
+\end{introthm}
+
+The equivariance condition holds when $C^u(K)$ has a $\Gamma$-invariant tracial state whose GNS representation is inner faithful and generates an injective von Neumann algebra. For amenable $\Gamma$ this amounts to the existence of an inner faithful representation of $C^u(K\rtimes\Gamma)$ into $R$. Even for $\Gamma=\mathbb Z$, the existence of a model for $K$ alone does not suffice for this argument. We will give a counterexample.
+
+The graph products of Caspers and Fima \cite{cf} interpolate between tensor products and free products. The results of \cite{previous} cover the finite graphs having no induced path on 4 vertices. For other graphs we use a relative form of the generic freeness theorem of Vaes \cite{vfree}, based on Popa's free independence theorem \cite{pin}.
+
+\begin{introthm}
+Let $X$ be a finite or countable graph, with a compact quantum group $K_x$ at each vertex. The dual of the graph product $G_X$ acts strictly outerly on $R$ if and only if each $\widehat K_x$ acts strictly outerly on $R$. The same holds if we require the blocks of the action to preserve a weakly dense increasing union of unital full matrix algebras.
+\end{introthm}
+
+A construction adding the vertices in a fixed order works for the complements of interval graphs, including the path on 4 vertices. For general graphs we use a common parameter space for all the induced subgraphs. We can then choose each vertex in turn as the last one and intersect the resulting dense $G_\delta$ sets.
+
+When the compact part is an ordinary group we can allow both groups to act on one another. We use the bicrossed product of Vaes and Vainerman \cite{vv}, in the compact setting studied by Fima, Mukherjee and Patri \cite{fmp}.
+
+\begin{introthm}
+Let $L$ be a second countable locally compact group with a compact subgroup $K$ and a discrete subgroup $\Gamma$ such that $L=K\Gamma$ and $K\cap\Gamma=\{e\}$. For every compatible pair of measurable scalar cocycles the dual of the compact bicrossed product of $K$ and $\Gamma$ acts strictly outerly on $R$. The fixed point algebra of the corresponding compact action can be realized as $N^K$ for a hyperfinite ${\rm II_1}$-factor $N$.
+\end{introthm}
+
+In the presence of the 2 cocycles we add a circle coordinate for each nonidentity element of $\Gamma$. The errors in the action laws are then rotations, which disappear on passing to the fixed points of the diagonal torus. The same rotations allow us to compute the relative commutant.
+
+For the bicrossed products with trivial cocycles an inner faithful representation of $C^u(G)$ into $R$ forces $\Gamma$ to embed in $\mathcal U(R)$. More generally, for any $G$ such a representation exists precisely when $Pol(G)$ embeds in $R$ as a $*$-algebra. We obtain duals acting strictly outerly on $R$ without any model, with nontrivial matching actions in both directions and with no nontrivial 1-dimensional representation.
+
+The converse of the obstruction just given fails. In fact the same group answers the question about invariant traces and the converse question about matched pairs.
+
+\begin{introthm}
+There is a countable group $W$ which does not embed in $\mathcal U(R)$ and which has both decompositions
+\[
+ W=\Lambda\rtimes_\theta\mathbb Z=\mathbb Z_2^{(I)}\rtimes\Gamma ,
+\]
+where $\Lambda$ and $\Gamma$ embed in $\mathcal U(R)$, and $\Gamma$ is finitely generated and acts transitively on the countable set $I$ by permutations of the summands.
+\end{introthm}
+
+The first decomposition gives an automorphism of $C^*(\Lambda)$ for which no invariant trace gives an inner faithful model in $R$. The second gives a matched pair with compact part $\mathbb Z_2^I$ and discrete part $\Gamma$. In both cases the action problem has a positive answer by the ordinary Bernoulli shift.
+
+Finally, write $M=L^\infty(G)$ and let $J\in M\bar\otimes M$ be a unitary $2$-cocycle. Write $G_J$ for the quantum group with coproduct $\Delta_J=J\Delta(\cdot)J^*$. This is a deformation on the compact side, as in \cite[Section 7]{previous}.
+
+\begin{introthm}
+For any compact quantum group $G$ as above and any such $J$, the following properties are separately invariant under $G\to G_J$.
+\begin{enumerate}
+\item $\widehat G$ admits a strictly outer action on $R$.
+\item $G$ admits a minimal action on a ${\rm II_1}$-factor with fixed algebra $R$.
+\item $C^u(G)$ has an inner faithful representation into $R$.
+\end{enumerate}
+In the first case we can keep the crossed product, and in the second we can keep the ambient factor. For the third assertion we obtain embeddings of the $2$ full algebras into finite matrix amplifications of one another.
+\end{introthm}
+
+The second property amounts to existence of a strictly outer cocycle action of $\widehat G$ on $R$ \cite{previous}. The 2 existence problems remain open in general. For group von Neumann algebras an earlier result of De Commer \cite{dc} already reduces the support question in \cite[Question 7.8]{previous} to finite groups.
+
+We also give a tracial version of the general problem. On the full free product of the dyadic UHF algebra and $C^u(G)$ we ask for an invariant trace satisfying 2 simultaneous averaging conditions. Conjugation averages must give scalars, and the same unitaries must yield almost central finite rank densities for the fixed algebra. The tests reduce to moments with 2 quantum group coefficients. The first averaging condition holds on a dense $G_\delta$ set, and every finite list of requirements admits a solution. We exhibit a sequence for which the second requirement survives at the limit and the first one fails. The invariant traces for which the fixed algebra is the canonical copy of $R$ correspond to the actions on $R$ satisfying a trace condition, and existence would follow from the density of the strictly outer ones. Assuming existence, we prove density at every action implemented by a representation of $C^u(G)$ into $R$.
+
+Vaes \cite{vae} also treats amenable discrete quantum groups. Falgui\`eres and Raum \cite{fra} apply the product method to maximally almost periodic discrete quantum groups. On the C$^*$-algebra side Kitamura \cite{kit} constructs outer actions of finite quantum groups and of duals of certain free compact quantum groups on classifiable simple algebras.
+
+The Bernoulli literature also deals with conjugacy. Vaes and Verraedt \cite{ver} study rigidity of Bernoulli crossed products for certain nonamenable groups. Nicoara and Popa \cite{np} obtain conjugacy preserving the canonical Cartan algebra for Connes--St{\o}rmer shifts of $\mathbb Z$ with finite bases of equal entropy. They explain a difficulty with extending their coding along cosets, concerning the equivalence relation defined by finite changes preserving the product weight. For our existence problem we can choose the relation at the outset. We use finite permutations of copies of an entire probability space carrying an $L$-action.
+
+\medskip
+{\em Motivation.} The present paper is part of the revival of the theory of fixed point subfactors \cite{squares,associated,planar}, recently started in \cite{new,integer,previous}. There is still a lot of work to be done, for this new theory to be strong enough in order to attack difficult questions, notably regarding the subfactors of the hyperfinite factor $R$, and we intend to report soon on further advances on this program.
+
+\medskip
+The paper is organized as follows: Sections 1--3 deal with approximation, Sections 4--5 with equivariance, Sections 6--8 with graph products and Sections 9--10 with matched pairs. In Sections 11--12 we discuss deformation and the general problem.
+
+\section{Actions on finite factors}
+
+The passage from a compact action to an action of the discrete dual involves a choice of unitary matrices of eigenvectors. It is the compatibility of these choices with multiplication that matters here. We recall the conventions of \cite{previous}, with the algebra being acted upon written on the left in tensor products.
+
+Write $v=(v_{ij})$ for a finite dimensional unitary representation of $G$ on $H_v$, so that $\Delta(v_{ij})=\sum_k v_{ik}\otimes v_{kj}$. We use $v\otimes w$ with entries $v_{ij}w_{kl}$ in positions $(i,k),(j,l)$. By an action of $\widehat G$ on a finite factor $Q$ we mean a family of normal unital $*$-homomorphisms
+\[
+ \alpha_v:Q\to Q\bar\otimes B(H_v),\qquad
+ \alpha_1=id,\qquad
+ (\alpha_v\otimes id)\alpha_w=\alpha_{v\otimes w},
+\]
+natural for scalar intertwiners. Thus a direct sum is evaluated by taking the direct sum of the maps, in the same basis. All these maps preserve the normalized traces by uniqueness on $Q$. Strict outerness means $Q'\cap(Q\rtimes\widehat G)=\mathbb C$.
+
+For a compact action $\delta:P\to P\bar\otimes M$, minimality means faithfulness of the action and $(P^\delta)'\cap P=\mathbb C$. We use faithfulness in the sense that the slices on the first leg generate $M$. The following observation specifies when we can dispense with a cocycle.
+
+\begin{samepage}
+\begin{prop}\label{cross}
+Let $\delta$ be an action of $G$ on a finite factor $P$, with $Q=P^\delta$ a factor. Suppose we have a unital normal embedding $\lambda:M\to P$ satisfying
+\[
+ \delta\lambda=(\lambda\otimes id)\Delta.
+\]
+Then $P=Q\rtimes\widehat G$ for a genuine action on $Q$, strictly outer precisely when $\delta$ is minimal.
+\end{prop}
+\end{samepage}
+
+\begin{proof}
+Put $U_v=(\lambda(v_{ij}))_{ij}$, in $P\bar\otimes B(H_v)$. Its rows transform by $v$. Thus the entries of $\alpha_v(x)=U_v(x\otimes1)U_v^*$ are fixed for $x\in Q$. The tensor identity follows from $U_{v\otimes w}=(U_v)_{12}(U_w)_{13}$, and naturality follows by applying $\lambda$ to the intertwining equations.
+
+For every spectral row $Y$ transforming by $v$ the row $YU_v^*$ has entries in $Q$. Peter--Weyl theory therefore gives weak density of the span of $Q\lambda(v_{ij})$. The Haar expectation onto $Q$ kills the nontrivial irreducible coefficients. This gives the usual crossed product identification, since the map on the algebraic crossed product respects multiplication, involution and the faithful canonical expectation, hence identifies the GNS completions. Finally $\lambda$ gives faithfulness, so the 2 relative commutants in the definitions coincide.
+\end{proof}
+
+Conversely the dual action has such a copy of $M$. We use the following column test.
+
+\begin{lem}\label{column}
+An action $\alpha$ of $\widehat G$ on a finite factor $Q$ is strictly outer if and only if for every nontrivial irreducible $v$ the equation
+\[
+ \alpha_v(x)b=bx\qquad(x\in Q)
+\]
+has only the zero solution in $L^2(Q)\otimes H_v$.
+\end{lem}
+
+\begin{proof}
+For such a column, $b^*b$ is a central $L^1$ element, hence scalar. Thus $b$ is bounded. The column $U_v^*b$ then commutes with $Q$ and its entries have zero expectation. For a strictly outer action these entries are scalar, so they vanish, and $b=0$. Conversely a nonscalar relative commutant is invariant under the dual action, with scalar fixed points. Taking a nontrivial spectral row $Y$ in it gives a nonzero column $b=U_vY^*$ over $Q$ satisfying the equation. This is the column form of the freeness test of \cite[Lemma 5.3]{previous}.
+\end{proof}
+
+Proposition \ref{cross} gives another way of asking \cite[Question 10.5]{previous}.
+
+\begin{question}\label{q:genuine}
+Suppose $G$ acts minimally on a ${\rm II_1}$-factor with fixed algebra $R$. Can we find a minimal action with the same fixed algebra and an equivariant copy of $L^\infty(G)$, allowing the ambient factor to change?
+\end{question}
+
+For ordinary groups the answer is positive, by taking a Bernoulli shift. The possibility of changing the action is essential. For an infinite group with property (T), Popa \cite{pop} proved that the cocycle actions obtained by reducing the Bernoulli shift on $R$ with base $M_2(\mathbb C)$ to a corner $pRp$, with $p$ a nontrivial projection, cannot be perturbed to actions.
+
+\section{Finite matrix tests}
+
+Fix representatives in $Irr(G)$ and unitary decompositions of tensor products. With $F_n$ as above, add to $F_n$ all constituents of $v\otimes w$ for $v,w\in F_n$ to obtain $E_n$. Put $\varepsilon_n=2^{-n}$ and $A_n=M_{d_n}(\mathbb C)$, with $d_0=1$, $d_n\mid d_{n+1}$, $d_n\to\infty$ and inclusions $x\to x\otimes1$.
+
+For $v\in E_n$ choose a unitary $U_{v,n}\in A_{n+1}\otimes B(H_v)$, with $U_{1,n}=1$. Put $a_{v,n}(x)=U_{v,n}(x\otimes1)U_{v,n}^*$ for $x\in A_n$ and use the scalar decompositions to define $a_{v\otimes w,n}$. Changes of basis on multiplicity spaces have no effect. We use normalized traces and $\langle x,y\rangle=\tau(y^*x)$. For columns we use $\|b\|_2^2=\sum_i\|b_i\|_2^2$.
+
+\begin{samepage}
+\begin{defn}\label{tests}
+The tests at stage $n\geq1$ are the following estimates.
+\begin{align*}
+ \|a_{v,n+1}(x)-a_{v,n}(x)\|_2&\leq\varepsilon_n &&(v\in E_n),\\
+ \|(a_{v,n+1}\otimes id)a_{w,n}(x)-a_{v\otimes w,n}(x)\|_2
+ &\leq\varepsilon_n &&(v,w\in F_n),\\
+ \left\|\int_{\mathcal U(A_n)} a_{v,n}(z)b z^*\,dz\right\|_2
+ &\leq\varepsilon_n &&(v\in F_n-\{1\}).
+\end{align*}
+Here $x\in A_n$, $\|x\|_\infty\leq1$, $b\in A_{n-1}\otimes H_v$, $\|b\|_2\leq1$ and $dz$ is Haar probability.
+\end{defn}
+\end{samepage}
+
+The integral is an orthogonal projection applied to $b$, since $z\to a_{v,n}(z)(\cdot)z^*$ is a unitary representation. It can be computed without integration. Indeed, writing $E$ for trace preserving expectation onto $A_n'\cap A_{n+1}$, the integral is
+\[
+ P_{v,n}b=U_{v,n}(E\otimes id)(U_{v,n}^*b).
+\]
+In particular each finite list of tests involves just finite matrices, including the test for strict outerness.
+
+\begin{thm}\label{matrix}
+There is a strictly outer action of $\widehat G$ on $R$ if and only if there is one sequence $(d_n)$ as above such that for every $m$ the tests at stages $1,\ldots,m$ admit a simultaneous solution. In the forward direction the $d_n$ can be taken to be powers of $2$.
+\end{thm}
+
+\begin{proof}
+Suppose first that the finite lists have solutions. With the sizes fixed, the product of all the unitary groups involved is compact and each condition is closed. A solution through stage $m$ uses unitaries through stage $m+1$ and can be extended arbitrarily in the other coordinates. The finite intersection property gives unitaries for all stages at once.
+
+Complete the increasing union of the $A_n$ in its tracial representation, obtaining $R$. Extend each $a_{v,n}$ to $R$ using the same unitary. For fixed $v$ and $x$ in the union, the first estimate and summability give a $2$-norm limit $\alpha_v(x)$. The approximating maps are isometries in $2$-norm, so the limit exists on all of $R$. The operator norm bound on each ball gives multiplicativity and preservation of the involution, and trace preservation gives normality. The convergence holds in every fixed matrix amplification, entry by entry.
+
+In the second estimate we can replace $a_{w,n}(x)$ by $\alpha_w(x)$ at a cost tending to zero, by the amplified isometry. Passing to the limit proves the tensor identity on the union, hence on $R$. Naturality follows from the scalar decompositions.
+
+For fixed nontrivial $v$ let $P_v(A_n)$ be the projection defined by the same averaging formula with $\alpha_v$ in place of $a_{v,n}$. These projections decrease to the projection onto the solution space in Lemma \ref{column}. For a fixed column $b$ over some $A_k$, and $n>k$ large enough, we have
+\[
+ \|P_v(A_n)b-P_{v,n}b\|_2
+ \leq (\dim H_v)^{1/2}\|b\|_\infty\sum_{j\geq n}\varepsilon_j .
+\]
+Indeed the first estimate can be summed uniformly on $\mathcal U(A_n)$, and the factor in front converts the normalized matrix norm to the column estimate. The last test now gives convergence to zero on a dense set of columns. This proves strict outerness.
+
+Conversely, let $\alpha$ be strictly outer and fix the usual dyadic exhaustion of $R$. Along this exhaustion the projections $P_v(A)$ decrease strongly to zero for every $v\ne1$, by Lemma \ref{column}. Once $A_{n-1}$ has been chosen we can take $A_n$ so large that
+\[
+ \|P_v(A_n)b\|_2\leq\varepsilon_n/2
+ \qquad(v\in F_n-\{1\},\ b\in A_{n-1}\otimes H_v,\ \|b\|_2\leq1).
+\]
+Here we used compactness of the old column balls. Enlarging $A_n$ further preserves this condition.
+
+For $v\in E_n$ the 2 embeddings of $A_n$ into $R\bar\otimes B(H_v)$ given by $\alpha_v$ and $x\to x\otimes1$ are unitarily conjugate, by equivalence of their minimal matrix projections. Approximate the conjugating unitaries in $2$-norm by unitaries over a common $A_{n+1}$. This follows by conditional expectation and unitary extension of the polar part in the finite matrices. We can make the errors of $a_{v,n}$ relative to $\alpha_v$ at most $\varepsilon_n/8$ on the operator unit ball of $A_n$, also after amplification by $B(H_w)$ for $w\in F_n$. Indeed conjugation by 2 unitaries differs there by at most twice their $2$-distance. We can further require the difference of the 2 averages on the old column balls to be at most $\varepsilon_n/2$, using their finite operator norm bounds. Choose $A_{n+1}$ large enough for the next projection estimate as well.
+
+The first test follows by comparison with $\alpha_v$. For the second, compare the composition first with $(\alpha_v\otimes id)a_{w,n}$, then with $\alpha_{v\otimes w}$ and finally with the prescribed direct sum. The cost is at most $(\varepsilon_{n+1}+2\varepsilon_n)/8$. The 2 half estimates give the last test. This finishes the induction.
+\end{proof}
+
+Compactness here uses a size bound at every fixed stage independent of the length of the list. Allowing all the sizes to escape as the list grows would lose the common copy of $R$ in the proof.
+
+\begin{question}\label{q:finite}
+For an arbitrary $G$ and a given $m$, can one solve the $3$ tests of Definition \ref{tests} through stage $m$ if all matrix sizes may depend on $m$? For a given $j$, can one bound $d_j$ independently of $m\geq j$, leaving all later sizes free?
+\end{question}
+
+We will see in Proposition \ref{microstates} that the first question has a positive answer when $\widehat G$ is hyperlinear. For the second question, a bound for one size at a time allows the solutions to depend on the chosen position. Theorem \ref{matrix} requires simultaneous bounds. We can settle the first position without any further hypothesis.
+
+\begin{prop}\label{first}
+Suppose every finite list in Definition \ref{tests} is solvable with variable sizes. Write $c=\sum_{v\in F_1-\{1\}}\dim H_v$. Fix $d\geq2$ with $d^2>4c$. Then all finite lists can be solved with $d_1=d$. This applies in particular to every hyperlinear dual.
+\end{prop}
+
+\begin{proof}
+Amplify a solution by a common $M_d$ with trivial action. Write $T$ for the difference of the 2 maps in either of the first 2 tests at stage $j$. For $x=(x_{pq})$ in the operator unit ball of $A_j\otimes M_d$ we have
+\[
+ \|(T\otimes id)(x)\|_2^2=\frac1d\sum_{p,q}\|T(x_{pq})\|_2^2\leq d\,2^{-2j},
+\]
+since every entry is a contraction. For the third test on the amplified old column space the bound remains $2^{-j}$. Indeed the average is the old projection tensored with the scalar projection on $M_d$, by the formula for $P_{v,j}$ above.
+
+Fix $s$ so large that $\sqrt d\,2^{-s}\leq1/2$ and $c(2^{-2s}+d^{-2})<1/4$. For a requested length $m$, start with a solution through $s+m-1$. Use the amplified maps at old stages $s,s+1,\ldots,s+m$ as the new maps at stages $1,2,\ldots,m+1$, restricting the first domain to a copy $C$ of $M_d$ inside $A_s\otimes M_d$. All comparisons hold by the choice of $s$ and monotonicity of the representation sets. More precisely, for $2\leq i\leq m+2$ the new algebra is $A_{s+i-1}\otimes M_d$, and we use the amplified implementing unitaries even at the first step. For the third test, from stage 2 on we use subspaces of the amplified old column spaces, since $C\subset A_s\otimes M_d$. This leaves the new first average.
+
+Write $L=d\,d_s$ using the old size $d_s$. Take $C$ Haar conjugate to the last $M_d$ in $M_L$. On $L^2(M_L)$ the mean projection onto $C'\cap M_L$ is the identity on the scalars and a scalar on traceless matrices by irreducibility of the conjugation representation there. The latter scalar is
+\[
+ \frac{(L/d)^2-1}{L^2-1}\leq d^{-2}
+\]
+by taking ordinary traces. Tensor this formula with the identity on the remaining matrix factor and the column space. For each unit scalar column $\xi$, apply it to the amplified $U_{v,s}^*\xi$. Its component scalar in $M_L$ has norm at most $2^{-s}$ by the old third test applied to the same scalar column, since the amplified implementing unitary is trivial on the extra factor. If $P_v^C$ denotes the new average and $e_i^v$ runs over an orthonormal basis of the scalar columns, we obtain
+\[
+ \int\sum_{v\in F_1-\{1\}}\sum_i\|P_v^C e_i^v\|_2^2\,dC
+ \leq c(2^{-2s}+d^{-2})<\frac14 .
+\]
+Thus for some $C$ the sum of the squared Hilbert--Schmidt norms of the restrictions is less than $1/4$. In particular every required operator norm is at most $1/2$. Unital matrix inclusions can be put in standard form throughout.
+\end{proof}
+
+This proof selects one small domain. To bound the second size one would also need control of where the images of that domain lie. Randomizing the domain by itself gives no such control.
+
+\section{Products and shifts}
+
+We describe how the 2 basic constructions pass the tests. First recall the product construction of Vaes \cite[Theorem 8.2]{vae}, in the form of \cite[Theorem 6.1]{previous}. A representation of $C^u(G)$ is inner faithful if it does not factor through a proper compact quantum subgroup, in the terminology of \cite{bbi}. See Joziak, Kasprzak and So{\l}tan \cite{jks} for the generating morphism formulation. We will use the following test, which is the Tannakian description of the Hopf image from \cite{bbi}, written in terms of fixed vectors.
+
+\begin{lem}\label{fixed}
+A representation $\pi$ of $C^u(G)$ in a unital C$^*$-algebra is inner faithful if and only if, for every nontrivial irreducible $v$, the equations
+\[
+ \sum_j\pi(v_{ij})\xi_j=\xi_i\qquad(1\leq i\leq\dim H_v)
+\]
+have only the zero solution $\xi\in H_v$.
+\end{lem}
+
+\begin{proof}
+If $\pi$ is inner faithful, a solution $\xi$ is a fixed vector of $v$ by \cite[Theorem 1.1]{previous}, hence is zero. Conversely, suppose that $\pi$ factors through $C^u(H)$ for a proper quantum subgroup $H\subset G$. If no nontrivial irreducible of $G$ had a nonzero fixed vector over $H$, every representation of $G$ would have the same fixed vectors over $H$ and over $G$. Applying this to the representations $\bar v\otimes w$ and using Frobenius reciprocity, the irreducibles of $G$ would remain irreducible and pairwise inequivalent over $H$. Their coefficients would then be linearly independent in $Pol(H)$, contradicting properness. Thus some nontrivial irreducible $v$ has a nonzero fixed vector over $H$, and this vector solves the equations.
+\end{proof}
+
+Inner faithfulness can also be expressed without reference to the coproduct, as in the finite dimensional case \cite{bbi}.
+
+\begin{prop}\label{faithful}
+The algebra $C^u(G)$ has an inner faithful representation into $R$ if and only if $Pol(G)$ has an injective $*$-representation into $R$.
+\end{prop}
+
+\begin{proof}
+An injective $*$-representation of $Pol(G)$ extends to $C^u(G)$, and its kernel contains no nonzero Hopf ideal. Conversely, let $\pi$ be inner faithful. By \cite[Theorem 1.1]{previous} the representations $(\pi_1\otimes\ldots\otimes\pi_k)\Delta^{(k)}$, where each $\pi_i$ is $\pi$ or $\pi S$, separate the points of $Pol(G)$. Here $S$ is the antipode, $\pi S$ has values in the opposite algebra, and all the targets are isomorphic to $R$. There are countably many of them, and a direct sum of countably many copies of $R$, with summable weights on the traces, embeds in $R$.
+\end{proof}
+
+For $G=\widehat\Gamma$ the condition is that $\Gamma$ embeds in $\mathcal U(R)$, and the proposition shows that the group algebra then embeds as well. The product construction uses an inner faithful representation at each site, as follows.
+
+\begin{prop}\label{product}
+Let $\pi:C^u(G)\to N$ be an inner faithful unital representation into a matrix factor or $R$. For $\rho=\pi\oplus\epsilon$ in $D=M_2(N)$, with $\epsilon$ the counit, put
+\[
+ V_v=(\rho(v_{ij}))_{ij},\qquad T_v=(\tau_D\otimes id)V_v.
+\]
+The product action on $D^{\bar\otimes\mathbb N}$ has averaging bound $\|T_v\|^{n-k}$ on columns supported on the first $k$ sites, for averaging over the first $n\geq k$ sites in the sense of trace preserving expectation. We have $\|T_v\|<1$ for every nontrivial irreducible $v$.
+\end{prop}
+
+\begin{proof}
+If $\|T_v\xi\|=\|\xi\|=1$, equality for orthogonal projection onto the scalar columns gives $V_v\xi=1\otimes T_v\xi$. The counit corner gives $T_v\xi=\xi$, and the other corner then says that $\xi$ solves the equations of Lemma \ref{fixed}. This is impossible for the indicated $v$.
+
+Write $V_v^{(i)}$ for the matrix on site $i$ and use the ordered product $W_{v,n}=V_v^{(1)}\ldots V_v^{(n)}$. Conjugate $x\otimes1$ by $W_{v,n}$ for $x$ on the first $n$ sites. Later factors commute with $x\otimes1$, giving consistency. Since sites are independent, the tensor identity for $V$ gives the same identity for $W$ by commuting factors on different sites and different representation legs. This defines the action.
+
+The projection onto columns intertwining the first $n$ sites is obtained by multiplying by $W_{v,n}^*$, tracing out these sites and multiplying back by $W_{v,n}$. For a column $b$ on the first $k$ sites the middle expression is
+\[
+ (T_v^*)^{n-k}(\tau_D^{\otimes k}\otimes id)(W_{v,k}^*b).
+\]
+This proves the bound, hence strict outerness by density. For matrix sites one simply groups enough sites at each step to meet the last test. For $D$ infinite dimensional one applies Theorem \ref{matrix}.
+\end{proof}
+
+For the Bernoulli shift no representation of the group in a finite factor is needed. There is also no loss in the first 2 estimates, even for groups with torsion.
+
+\begin{prop}\label{shift}
+For any countable group $\Gamma$ the Bernoulli action on $\bar\bigotimes_{\Gamma\times\mathbb N}M_2(\mathbb C)$ admits matrices satisfying the first $2$ tests exactly. In the last test $k$ sites outside the preceding segment, with disjoint translates also outside it, give the bound $2^{-k}$.
+\end{prop}
+
+\begin{proof}
+Choose increasing finite sets $S_n$ exhausting $\Gamma\times\mathbb N$, with $S_0$ empty and $F_n S_n\subset S_{n+1}$. For each $g\in F_n-\{e\}$ include in $S_n-S_{n-1}$ a set $B$ of $n$ sites and its disjoint translate $gB$. This is possible by using new second coordinates. Put $A_n$ equal to the algebra on $S_n$. Extend $s\to gs$ on $S_n$ to a permutation of $S_{n+1}$ for every $g\in E_n$, requiring also $E_n S_n\subset S_{n+1}$. The permutation unitaries implement exactly the shift on $A_n$. The first 2 tests follow by restricting the shifts to these sites.
+
+The norm of the projection for $\mathcal U(A_n)$ is bounded on each vector by that for the subgroup supported on $B$. For $b\in A_{n-1}$ the latter average is $b$ times
+\[
+ \int_{U_d} z^*\otimes z\,dz
+ =\frac1d\sum_{i,j=1}^d e_{ij}\otimes e_{ji},\qquad d=2^n,
+\]
+on $B,gB$ in this order. The sum is the flip. This gives the asserted estimate and proves all the tests.
+\end{proof}
+
+In the first construction one has a representation at each site. In the second one can change the permutation arbitrarily off the current set of sites. The matrix tests retain exactly the restrictions that survive such changes.
+
+When the sizes are allowed to depend on the number of stages, the product construction can be performed with approximate representations. Recall that $\widehat G$ is called hyperlinear when $M=L^\infty(G)$ embeds trace preservingly in an ultraproduct of matrix algebras, see Brannan, Collins and Vergnioux \cite{bcv}.
+
+\begin{prop}\label{microstates}
+Suppose that $\widehat G$ is hyperlinear. For every $m$ there is an integer $d$ such that the tests at stages $1,\ldots,m$ have a simultaneous solution with $A_n=M_d(\mathbb C)^{\otimes n}$.
+\end{prop}
+
+\begin{proof}
+Let $\rho$ be a trace preserving embedding of $M$ into an ultraproduct of matrix algebras $M_{d_k}(\mathbb C)$. The unitaries $V_v=(\rho(v_{ij}))_{ij}$ with $v\in E_m$ satisfy
+\[
+ (V_v)_{12}(V_w)_{13}=S\Big(\bigoplus_uV_u\Big)S^*,\qquad (tr\otimes id)V_v=0
+\]
+for $v,w\in F_m$, respectively for $v\in F_m-\{1\}$, where $S$ is the chosen scalar decomposition of $v\otimes w$. Each $V_v$ lifts to a sequence of unitaries over the matrix algebras, and for $v=1$ we use the unit. Put $\delta=\varepsilon_m/(2m)$. For some $k$ the lifts over $M_d(\mathbb C)$, with $d=d_k$, satisfy the first identity up to $\delta$ in $2$-norm, and their partial traces $T_v=(tr\otimes id)V_v$ have norm at most $\delta$. We denote these lifts again by $V_v$. At stage $m+1$ the additional unitaries indexed by $E_{m+1}-E_m$ may be chosen arbitrarily.
+
+Use the ordered products $W_{v,n}=V_v^{(1)}\ldots V_v^{(n)}$ of Proposition \ref{product}, viewed over $A_{n+1}$, and the maps $a_{v,n}$ given by conjugation by $W_{v,n}$. The first test holds exactly, since $V_v^{(n+1)}$ commutes with $A_n\otimes1$. For the same reason the composition in the second test is conjugation by $(W_{v,n})_{12}(W_{w,n})_{13}$, which is the ordered product over the sites of the unitaries $(V_v^{(i)})_{12}(V_w^{(i)})_{13}$. Replacing these factors one at a time changes the product by at most $n\delta$ in $2$-norm, and conjugation by 2 unitaries differs on the operator unit ball by at most twice their $2$-distance. For the third test the formula before Theorem \ref{matrix} gives $P_{v,n}b=W_{v,n}(1\otimes\xi)$, with $\xi=(tr\otimes id)(W_{v,n}^*b)$. When $b$ is a column over $A_{n-1}$, tracing out the last site as in Proposition \ref{product} gives $\xi=T_v^*(tr\otimes id)(W_{v,n-1}^*b)$, which has norm at most $\delta$.
+\end{proof}
+
+Thus for hyperlinear duals the content of Theorem \ref{matrix} is the uniformity of the sizes. For matrix sites both constructions have exact compatibility on the old matrices. It is natural to ask how much generality this permits.
+
+\begin{question}\label{q:exact}
+If $\widehat G$ acts strictly outerly on $R$, can we choose such an action and an increasing sequence of full matrix algebras $A_n$ with weakly dense union in $R$ so that
+\[
+ \alpha_v(A_n)\subset A_{n+1}\otimes B(H_v)
+\]
+for every $v\in E_n$ and every $n$? Does this hold whenever $C^u(G)$ has an inner faithful representation into $R$?
+\end{question}
+
+In Question \ref{q:exact} the relevant property of a given action is the existence of a weakly dense increasing union $\mathcal D$ of unital full matrix algebras such that
+\[
+ \alpha_v(\mathcal D)\subset \mathcal D\otimes B(H_v)
+\]
+for every $v$. Indeed the condition of the question implies this by exhaustion. Conversely, for a strictly outer action with this property, finitely many images of matrix units involve only finitely many entries. Passing to a subsequence of the matrix algebras therefore gives the stated one-step inclusions. The first 2 tests are then exact, since the 2 embeddings of each matrix algebra into the next one amplified by $B(H_v)$ are unitarily conjugate. We can also require the last test by taking sufficiently large successive algebras, since the averaging projections decrease to zero on the previously chosen finite dimensional column spaces.
+
+For instance, this gives the following consequence of the product construction of Falgui\`eres and Raum \cite{fra}.
+
+\begin{cor}\label{sites}
+If the finite dimensional $*$-representations of $C^u(G)$ separate $Pol(G)$, there is a strictly outer action as in Question \ref{q:exact}.
+\end{cor}
+
+\begin{proof}
+For each $v\ne1$ irreducible the common fixed space for all these representations is zero. Indeed the fixed vector equations would hold in $Pol(G)$ itself. By finite dimensionality, for the nontrivial $v\in F_n$ we need only finitely many representations to get this conclusion. Take their direct sum with the counit as a matrix site, repeating the counit if necessary to have size at least 2.
+
+Use the sites so obtained in a sequence in which each occurs infinitely often. The proof of Proposition \ref{product} applies with the power of $T_v^*$ replaced by the corresponding ordered product of contractions. For each fixed $v\ne1$ one of these contractions has norm strictly less than 1 and occurs infinitely often, so the bound tends to zero. The action preserves the union of the finite tensor products by construction.
+\end{proof}
+
+We will return to Question \ref{q:exact} for graph products in Section 8.
+
+\section{Equivariant actions}
+
+Let $\theta$ be an action of a countable group $\Gamma$ by quantum group automorphisms of a compact quantum group $K$. In the crossed product of Wang \cite{wang} the implementing unitaries $u_g$ are group-like. Thus the irreducible representations and their products are given by
+\[
+ v u_g,\qquad (v u_g)\otimes(w u_h)=(v\otimes\theta_g(w))u_{gh},
+\]
+where $v,w\in Irr(K)$ and $\theta_g$ acts on entries. Indeed the coalgebra in degree $g$ is a copy of the coalgebra of $K$, and multiplication follows from $u_g a=\theta_g(a)u_g$.
+
+\begin{thm}\label{equiv}
+The discrete dual of $K\rtimes\Gamma$ acts strictly outerly on $R$ if and only if there are a strictly outer action $\alpha$ of $\widehat K$ on $R$ and an action $s$ of $\Gamma$ on $R$ with
+\[
+ \alpha_{\theta_g(v)}s_g=(s_g\otimes id)\alpha_v
+\]
+for all $g,v$. No outerness assumption on $s$ is needed.
+\end{thm}
+
+\begin{proof}
+Given the action, restrict to $v$ and $u_g$, respectively. Lemma \ref{column} gives strict outerness on the first family and the product formula gives the required identity.
+
+Conversely, let $\sigma$ be the Bernoulli shift of Proposition \ref{shift} on a second factor $B$. Extend $\alpha$ trivially over $B$, obtaining $\widetilde\alpha$, and put $t_g=s_g\otimes\sigma_g$. Define the maps on $R\bar\otimes B$ by
+\[
+ \beta_{vu_g}=\widetilde\alpha_v t_g .
+\]
+They respect scalar intertwiners. The assumed identity moves $t_g$ past $\widetilde\alpha_w$, replacing $w$ by $\theta_g(w)$. This proves the tensor identity.
+
+For $g\ne e$, restrict an intertwining column to the equations for $1\otimes B$. Every slice on the first factor of every entry intertwines $\sigma_g$ with the identity, and so vanishes. For $g=e$ and $v\ne1$, slicing on $B$ gives zero by strict outerness of $\alpha$. Thus $\beta$ is strictly outer, and $R\bar\otimes B\simeq R$.
+\end{proof}
+
+Consider first the case $\Gamma=\mathbb Z$.
+
+\begin{question}\label{q:cyclic}
+Let $\theta$ be a quantum group automorphism of $K$ with an infinite orbit in $Irr(K)$. If $\widehat K$ acts strictly outerly on $R$, can we choose a strictly outer action $\alpha$ and an automorphism $s$ of $R$ satisfying $\alpha_{\theta(v)}s=(s\otimes id)\alpha_v$ for every $v$?
+\end{question}
+
+The answer is positive in several cases. For $K=\widehat\Lambda$, with $\Lambda$ a discrete group, the dual of $K\rtimes_\theta\mathbb Z$ is the group $\Lambda\rtimes_\theta\mathbb Z$, and we can restrict its Bernoulli shift. For the shift on a free product of copies of a compact quantum group $K_0$ indexed by $\mathbb Z$, the dual of $K\rtimes_\theta\mathbb Z$ is the free product of $\widehat K_0$ and $\mathbb Z$, and the free product theorem of \cite{previous} applies when $\widehat K_0$ acts strictly outerly on $R$. Ordinary compact groups and shifts on direct products are covered in the next section.
+
+The issue with equivariance in general is that taking independent copies of an action of a discrete quantum group and permuting the copies need not produce a diagonal action. We give 2 situations where one can perform the required construction.
+
+\section{Traces and permutations}
+
+We first give an elementary way of passing from an injective tracial algebra to a factor while keeping its symmetries. Write $S_{fin}$ for the group of finite permutations of $\mathbb N$, and use the tensor product trace throughout.
+
+\begin{lem}\label{perms}
+Let $D$ be a nonscalar finite injective von Neumann algebra with a faithful normal tracial state. In the crossed product
+\[
+ N=D^{\bar\otimes\mathbb N}\rtimes S_{fin}
+\]
+we have $L(S_{fin})'\cap N=\mathbb C$ and $N\simeq R$. Every trace preserving action on $D$ extends diagonally to $N$, fixing the permutation unitaries.
+\end{lem}
+
+\begin{proof}
+For an element commuting with the permutations the $2$-norms of its Fourier coefficients are constant on conjugacy classes. Every nonidentity class is infinite, so only the identity coefficient can remain. This coefficient is symmetric. Approximate it in $2$-norm by a local tensor sum and move the support of the approximation off itself by a permutation. The scalar product of the 2 approximations is the square of the absolute value of their trace. Passing to the limit proves that the coefficient is scalar.
+
+This proves factoriality, and the copy of the infinite group factor gives diffuseness. The tensor product is injective, as is the crossed product by the locally finite group $S_{fin}$. Thus $N\simeq R$ by Connes \cite{con}. Diagonal automorphisms commute with the permutations and extend as asserted. For a continuous action the extension is continuous by density of finite sums of local monomials.
+\end{proof}
+
+The symmetry in this lemma can act on the center of $D$. This is useful for constructing invariant models by integration.
+
+\begin{thm}\label{invariant}
+Assume $C^u(K)$ has a $\Gamma$-invariant tracial state whose GNS representation is inner faithful and generates an injective von Neumann algebra. Then the dual of $K\rtimes\Gamma$ acts strictly outerly on $R$.
+\end{thm}
+
+\begin{proof}
+Let $A$ be the GNS von Neumann algebra. Its trace is faithful and the action of $\Gamma$ extends to $A$ by trace invariance. Apply Lemma \ref{perms} to $D=A\bar\otimes L^\infty[0,1]$, with trivial action on the second leg. We obtain an action of $\Gamma$ on $N\simeq R$, and the first copy of $A$ gives an equivariant inner faithful representation $\pi:C^u(K)\to N$.
+
+Use this representation in Proposition \ref{product}. The direct sum $\rho=\pi\oplus\epsilon$ remains equivariant for the action of $\Gamma$ on the entries of $M_2(N)$, since the counit is invariant. Let $s_g$ be the automorphism of the infinite tensor product acting in this way at each site. It carries the ordered product $W_{v,n}$ to $W_{\theta_g(v),n}$, for every $n$. Thus the product action $\alpha$ satisfies $\alpha_{\theta_g(v)}s_g=(s_g\otimes id)\alpha_v$ on the algebra of the first $n$ sites, and then everywhere. This is the covariance required in Theorem \ref{equiv}.
+\end{proof}
+
+For an ordinary compact group we may use the Haar measure, independently of the group of automorphisms. Another case follows by averaging over the automorphisms themselves.
+
+\begin{prop}
+Suppose $C^u(K)$ has an inner faithful representation into $R$ and the image of $\Gamma$ has compact closure in the pointwise norm topology of the quantum group automorphism group. Then the dual of $K\rtimes\Gamma$ acts strictly outerly on $R$. This applies in particular if every orbit in $Irr(K)$ is finite.
+\end{prop}
+
+\begin{proof}
+Let $T$ be the compact closure and $\pi$ the representation. Use normalized Haar measure on $T$ and take
+\[
+ C^u(K)\to L^\infty(T)\bar\otimes R,\qquad x\to[t\to\pi(t(x))].
+\]
+The induced trace is invariant. An element in the kernel vanishes under evaluation at the identity by continuity and full support of Haar measure. Thus the representation is inner faithful. The generated von Neumann algebra is expected in the finite injective target and hence injective. Theorem \ref{invariant} applies.
+
+For the last assertion, finite orbits give invariant finite dimensional spaces of coefficients with dense union, by taking sums over finitely many orbits. Take the closure on each space in its compact group of linear isometries. Simultaneous limits respect all the algebra and coproduct identities on the union, and the inverses converge on each space to their inverses. This gives compact closure on $C^u(K)$.
+\end{proof}
+
+The hypothesis of Theorem \ref{invariant} can be compared with the existence of a model for the crossed product itself. Recall from Section 4 that the irreducible representations of $K\rtimes\Gamma$ are the products $vu_g$.
+
+\begin{prop}\label{models}
+If $C^u(K\rtimes\Gamma)$ has an inner faithful representation into $R$, then the trace of its restriction to $C^u(K)$ satisfies the assumptions of Theorem \ref{invariant}. When $\Gamma$ is amenable, every trace satisfying these assumptions is obtained in this way.
+\end{prop}
+
+\begin{proof}
+Let $\Pi$ be such a representation, with restriction $\pi$ to $C^u(K)$, and put $U_g=\Pi(u_g)$. The tracial state $\tau$ obtained by composing $\pi$ with the trace of $R$ is invariant, since $\pi\theta_g=U_g\pi(\cdot)U_g^*$. Its GNS von Neumann algebra is isomorphic to $\pi(C^u(K))''$, which is injective, being expected in $R$. The nontrivial irreducibles of $K$ are among those of $K\rtimes\Gamma$, so $\pi$ is inner faithful by Lemma \ref{fixed}.
+
+Conversely, let $\tau$ be as in Theorem \ref{invariant}, with GNS representation $\pi$ and von Neumann algebra $A$, and assume that $\Gamma$ is amenable. The crossed product $A\rtimes\Gamma$ by the extended action is finite and injective, hence embeds trace preservingly in $R$. The covariant pair formed by $\pi$ and the implementing unitaries $U_g$ gives a representation $\Pi$ of $C^u(K)\rtimes\Gamma$, restricting to $\pi$. Let $\xi$ be a solution of the equations of Lemma \ref{fixed} for $\Pi$ and $vu_g$, namely
+\[
+ \sum_j\pi(v_{ij})\xi_jU_g=\xi_i .
+\]
+For $g\ne e$ the left side has zero expectation onto $A$, so $\xi=0$. For $g=e$ and $v\ne1$ we have $\xi=0$ by inner faithfulness of $\pi$. Thus $\Pi$ is inner faithful.
+\end{proof}
+
+For amenable $\Gamma$, Theorem \ref{invariant} therefore gives the same existence criterion as applying Proposition \ref{product} to $K\rtimes\Gamma$. For nonamenable $\Gamma$ the crossed product $A\rtimes\Gamma$ is no longer injective, and the Bernoulli shift in the proof of Theorem \ref{equiv} replaces the representation of $\Gamma$.
+
+For $\Gamma=\mathbb Z$ we can always average a trace along an orbit and take a weak star limit. The problem is what survives in the limit. Suppose that $C^u(K)$ has an inner faithful representation into $R$, and let $\theta$ be a single automorphism as in Question \ref{q:cyclic}. By Proposition \ref{models}, a $\theta$-invariant trace as in Theorem \ref{invariant} exists precisely when $C^u(K\rtimes_\theta\mathbb Z)$ has an inner faithful representation into $R$. For $K=\widehat\Lambda$ this means that $\Lambda\rtimes_\theta\mathbb Z$ embeds in $\mathcal U(R)$, whereas Question \ref{q:cyclic} has a positive answer for all group duals. We will see in Section 10 that such a trace need not exist, even for group duals. A subgroup with property (T) in $\Lambda\rtimes_\theta\mathbb Z$ must lie in $\Lambda$, so one cannot simply look for a new subgroup to which Kirchberg's obstruction \cite{kir} applies. We will use the compactness of the image of an old subgroup instead.
+
+We next allow the symmetry to move the quantum groups themselves. Let $I$ be a nonempty countable $\Gamma$-set and write $K^I$ for the compact direct product. A representation in $Irr(K^I)$ is a family $(v_i)$ of irreducibles, equal to $1$ off a finite set. This follows by taking the union of the polynomial algebras for the finite products.
+
+\begin{thm}\label{wreath}
+For the permutation action of $\Gamma$ on $K^I$, the dual of $K^I\rtimes\Gamma$ acts strictly outerly on $R$ if and only if $\widehat K$ does.
+\end{thm}
+
+\begin{proof}
+Restriction to one coordinate gives necessity by Lemma \ref{column}. For sufficiency, let $\alpha$ be a strictly outer action of $\widehat K$. On $\bar\bigotimes_{i\in I}R_i$ take the tensor product of the maps $\alpha_{v_i}$ and move the representation legs to the right in a fixed order. Only finitely many legs are involved. The tensor identity holds site by site, with the canonical interchange of the representation legs from different sites.
+
+For a nontrivial family choose $i$ with $v_i\ne1$. Restrict the column equations to $R_i$, take components in the other representation legs and slice on the remaining factors. Lemma \ref{column} gives zero. The permutation action gives covariance, the scalar permutation of representation legs being exactly the intertwiner used when reordering the family. Now apply Theorem \ref{equiv}.
+\end{proof}
+
+One can also put automorphisms on the fibers. Here the obstruction is an equivariance problem just for the stabilizer.
+
+\begin{prop}
+Take $I=\Gamma/H$, an action $\eta$ of $H$ by quantum group automorphisms of $K$ and representatives $r_i$ with $r_H=e$. Let $g$ carry copy $i$ of $C^u(K)$ to copy $gi$ by $\eta_{r_{gi}^{-1}gr_i}$. Then the dual of $K^I\rtimes\Gamma$ acts strictly outerly on $R$ if and only if the dual of $K\rtimes_\eta H$ does.
+\end{prop}
+
+\begin{proof}
+The formula $c(g,i)=r_{gi}^{-1}gr_i$ satisfies $c(gh,i)=c(g,hi)c(h,i)$, so we have an action. Restriction to the copy at $H$ and the unitaries of $H$ gives necessity. Conversely take $\alpha,s$ for $K,H$ from Theorem \ref{equiv}. Use the same tensor product of maps as above, transporting the $i$th factor to the $gi$th by $s_{c(g,i)}$. The identity for $c$ gives the group law and equivariance at every site gives equivariance of the product. Theorem \ref{equiv} finishes the proof.
+\end{proof}
+
+The remaining problem concerns the quantum groups lying between the free products of \cite[Section 8]{previous} and the tensor products considered above. We discuss it in the next 3 sections.
+
+\section{Outerness on a subalgebra}
+
+We now consider quantum groups generated by 2 quantum subgroups which commute only in part. Let $H$ and $K$ be compact quantum groups, and let $\widehat L\subset\widehat H$ be a discrete quantum subgroup. Thus $Irr(L)\subset Irr(H)$ is closed under tensor products and conjugation. We write
+\[
+ G=H*_L(L\times K)
+\]
+for the compact quantum group whose full algebra is the quotient of the full free product $C^u(H)*C^u(K)$ by the relations making the coefficients of the representations in $Irr(L)$ commute with $C^u(K)$. This is an amalgamated free product, as in Wang \cite{wfree} and Vergnioux \cite{verg}. For $L$ trivial the dual of $G$ is the free product of $\widehat H$ and $\widehat K$, and for $L=H$ it is their direct product. Applying the counit to one of the 2 algebras shows that $C^u(H)$ and $C^u(K)$ embed in $C^u(G)$, with the same intertwiners between their representations. In particular $Irr(H)$ and $Irr(K)$ are subsets of $Irr(G)$.
+
+By a reduced word we mean a representation of $G$ of the form
+\[
+ \rho=h_0\otimes k_1\otimes h_1\otimes\ldots\otimes k_n\otimes h_n
+\]
+with $n\geq1$, where $h_i\in Irr(H)$ and $k_i\in Irr(K)$, with $k_i\neq1$ for every $i$ and with $h_i\notin Irr(L)$ for $0<i<n$. There is no condition on $h_0$ and $h_n$, which can be trivial.
+
+\begin{lem}\label{words}
+Every irreducible representation of $G$ which is not in $Irr(H)$ is contained in a reduced word.
+\end{lem}
+
+\begin{proof}
+The algebra $Pol(G)$ is generated by $Pol(H)$ and $Pol(K)$. Thus every irreducible representation $\rho$ of $G$ is contained in a product as above, with $n\geq0$ and with no condition on the $h_i$ and $k_i$. Choose such a product with $n$ minimal. If some $k_i$ were trivial, we could decompose $h_{i-1}\otimes h_i$ into irreducibles, and $\rho$ would be contained in one of the resulting products, of smaller length. If $h_i\in Irr(L)$ for some $0<i<n$, the flip intertwines $k_i\otimes h_i$ and $h_i\otimes k_i$, by commutation of the coefficients. We could then decompose both $h_{i-1}\otimes h_i$ and $k_i\otimes k_{i+1}$, and the length would decrease again. Thus the product is a reduced word, or $n=0$ and $\rho\in Irr(H)$.
+\end{proof}
+
+As in \cite[Proposition 8.3]{previous}, an action of $\widehat G$ on a finite factor consists of an action $\alpha$ of $\widehat H$ and an action $\beta$ of $\widehat K$ which commute on $\widehat L$, in the sense that
+\[
+ (\alpha_l\otimes id)\beta_k=\Sigma(\beta_k\otimes id)\alpha_l
+\]
+for $l\in Irr(L)$ and $k\in Irr(K)$, with $\Sigma$ being the flip of the 2 representation legs. Indeed the quotient of the free product of $Pol(H)$ and $Pol(K)$ by the commutation relations is a Hopf $*$-algebra spanned by coefficients of unitary representations. It therefore embeds in its enveloping C$^*$-algebra $C^u(G)$, with image $Pol(G)$, and the 2 module structures pass to this quotient. The block of a reduced word is obtained by composing the blocks of its letters, according to the tensor identity.
+
+We will need a version of the test of Lemma \ref{column} relative to a subalgebra.
+
+\begin{defn}\label{outeron}
+Let $\alpha$ be an action of $\widehat G$ on a finite factor $Q$, let $B\subset Q$ be a von Neumann subalgebra and let $v$ be a finite dimensional unitary representation of $G$. We say that $v$ is outer on $B$ if the equation
+\[
+ \alpha_v(x)b=bx\qquad(x\in B)
+\]
+has only the zero solution in $L^2(Q)\otimes H_v$.
+\end{defn}
+
+Thus $\alpha$ is strictly outer precisely when every nontrivial irreducible representation is outer on $Q$. Outerness on a small subalgebra is a stronger property, and we will use the following rules.
+
+\begin{lem}\label{outer}
+Let $\alpha$, $B$ and $v$ be as above, with $v$ outer on $B$.
+\begin{enumerate}
+\item Every subrepresentation of $v$ is outer on every von Neumann subalgebra of $Q$ containing $B$.
+\item For the action $\alpha\otimes id$ on $Q\bar\otimes Q'$, with $Q'$ a finite factor, $v$ is outer on $B\otimes1$.
+\item If $D\subset B$ is a unital matrix subalgebra, then $v$ is outer on $D'\cap B$.
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+A larger subalgebra gives more equations, and an isometric intertwiner maps the solutions for a subrepresentation to solutions for $v$, by naturality. For the second assertion let $b$ be a solution over $Q\bar\otimes Q'$. For $y\in Q'$ the expectation of $b(1\otimes y)$ onto $Q\otimes1$, applied entry by entry, is a solution over $Q$, so it vanishes. Thus $b=0$.
+
+For the third assertion let $e_{ij}$ be matrix units for $D$ and let $b$ be a solution for $D'\cap B$. For fixed $k,l$ the column
+\[
+ b'=\sum_i\alpha_v(e_{ik})\,b\,e_{li}
+\]
+is again a solution for $D'\cap B$, and it satisfies $\alpha_v(e_{pq})b'=b'e_{pq}$ for all $p,q$. Since $B$ is generated by $D$ and $D'\cap B$, we obtain $b'=0$. Multiplying by $\alpha_v(e_{k1})$ on the left and by $e_{1l}$ on the right, the term with $i=1$ gives $\alpha_v(e_{kk})be_{ll}=0$. Summing over $k,l$ gives $b=0$.
+\end{proof}
+
+For a matrix subalgebra the test can be written as an average. This will give the open sets needed for a Baire category argument. In $M_d(\mathbb C)$ we can use the $d^2$ unitaries $S^iT^j$, with
+\[
+ Se_k=e_{k+1},\qquad Te_k=e^{2\pi ik/d}e_k,\qquad i,j,k\in\mathbb Z_d.
+\]
+Indeed $S^iT^j$ has trace zero for $(i,j)\ne(0,0)$ and these unitaries multiply up to scalars. The choice of such a basis will be immaterial.
+
+\begin{lem}\label{average}
+Let $\alpha$ and $v$ be as above, and let $B\subset Q$ be a unital matrix subalgebra, $B\simeq M_d(\mathbb C)$. Let $a_1=1,a_2,\ldots,a_{d^2}$ be unitaries forming an orthonormal basis of $B$ with respect to its normalized trace. For every column $b$ with entries in $Q$, the orthogonal projection $p(b)$ of $b$ on the space of solutions of the equation in Definition \ref{outeron} satisfies
+\[
+ \|p(b)\|_2^2=\frac{1}{d^2}\sum_c\tau\big(b^*\alpha_v(a_c)\,b\,a_c^*\big)
+\]
+with the term at $c=1$ being $\|b\|_2^2/d^2$.
+\end{lem}
+
+\begin{proof}
+The element $d^{-2}\sum_ca_c\otimes a_c^*$ does not depend on the choice of the orthonormal basis, so it equals $d^{-1}\sum_{ij}e_{ij}\otimes e_{ji}$. Consider the map
+\[
+ \Phi(b)=\frac{1}{d^2}\sum_c\alpha_v(a_c)\,b\,a_c^*=\frac{1}{d}\sum_{ij}\alpha_v(e_{ij})\,b\,e_{ji} .
+\]
+The second formula shows that $\Phi(b)$ is a solution, and that $\Phi(b)=b$ when $b$ is a solution. The first formula shows that $\Phi$ is a contraction, selfadjoint since the adjoints $a_c^*$ form an orthonormal basis as well. Thus $\Phi=p$, and the formula in the statement is $\|p(b)\|_2^2=\langle p(b),b\rangle$.
+\end{proof}
+
+\section{Adding a generic vertex}
+
+We keep the notation of the previous section, with $G=H*_L(L\times K)$ and with outerness on a subalgebra as in Definition \ref{outeron}. We fix the following data, with all the tensor products below being those of von Neumann algebras.
+
+\begin{enumerate}
+\item A strictly outer action $\alpha$ of $\widehat H$ on a copy $R_0$ of $R$, and a subfactor $Q_0\subset R_0$ which is either trivial or a copy of $R$, with $R_0=Q_0\bar\otimes T$, where $T=Q_0'\cap R_0$.
+\item We assume that $\widehat L$ acts trivially on $Q_0$, that is, $\alpha_l(x)=x\otimes1$ for $l\in Irr(L)$ and $x\in Q_0$, and that every $h\in Irr(H)$ which is not in $Irr(L)$ is outer on $Q_0$.
+\item A strictly outer action $\beta$ of $\widehat K$ on $S=S_1\bar\otimes\ldots\bar\otimes S_r$, with $r\geq1$ and with each $S_j$ being a copy of $R$.
+\end{enumerate}
+
+When $Q_0$ is trivial the second assumption says that $L=H$. Put $Q=Q_0\bar\otimes S$, so that $R_0\bar\otimes S=Q\bar\otimes T$. The blocks $\alpha_l$ with $l\in Irr(L)$ map $T$ into $T\otimes B(H_l)$, since their images commute with $Q_0\otimes1$. For $\vartheta\in Aut(Q)$ consider the action $\beta^\vartheta$ of $\widehat K$ on $R_0\bar\otimes S$ given by
+\[
+ \beta^\vartheta_k=(\vartheta\otimes id)(id\otimes\beta_k)\vartheta^{-1}
+\]
+on $Q$, and by the identity on $T$. It commutes with $\alpha\otimes id$ on $\widehat L$, since the blocks in question act on different tensor factors. We obtain in this way an action $\alpha^\vartheta$ of $\widehat G$ on $R_0\bar\otimes S$. We give $Aut(Q)$ its usual topology of pointwise convergence in the $2$-norm.
+
+The new factor $S$ is essential. Suppose for instance that $H=\mathbb Z_2$ acts on $R_0=Q_0\bar\otimes Q_0$ by the flip, and that $K=\mathbb Z_2$ is only allowed to act on the first copy of $Q_0$. Then the generator of $K$ commutes with its conjugate by the flip, whatever the automorphism of $Q_0$ used for the conjugation, and the action of $\mathbb Z_2*\mathbb Z_2$ is not faithful, even though the flip is outer on $Q_0$.
+
+For the proof we need an ambient factor where everything is implemented. We identify $S_1,\ldots,S_r$, and also $Q_0$ when it is not trivial, with the tensor product of copies of $M_2(\mathbb C)$ indexed by $\mathbb N$, and we call these copies sites. Fix $s\in\mathbb N$. Let $D_s\subset S$ be the algebra of the first $s$ sites of each $S_j$, and let $S^s=D_s'\cap S$ be the algebra of the remaining sites. Define in the same way $Q_0^s\subset Q_0$, and put
+\[
+ N=Q_0^s\bar\otimes S^s .
+\]
+Thus $Q$ is the tensor product of $N$ and of the matrix algebra $A_s$ of the first $s$ sites of all these factors. Consider the crossed products $P_1=R_0\rtimes\widehat H$ and $P_2=S\rtimes\widehat K$, with their implementing unitaries $U_h\in P_1\otimes B(H_h)$ and $V_k\in P_2\otimes B(H_k)$, and the ${\rm II_1}$-factor
+\[
+ P=P_1\bar\otimes P_2
+\]
+which contains $R_0\bar\otimes S$. Fix also a unitary $u_0\in Q$, and let $\widetilde V_k$ be the conjugate of $V_k$ by $u_0\otimes1$. We write $Z=N'\cap P$, and we say that $x\in P$ is centered if its trace preserving expectation $E_Z(x)$ vanishes.
+
+\begin{lem}\label{letters}
+We have $Z=((Q_0^s)'\cap P_1)\otimes D_s$, and the following elements are centered.
+\begin{enumerate}
+\item The entries of $U_h$ and $U_h^*$, for $h\in Irr(H)$ not in $Irr(L)$.
+\item The entries of $\widetilde V_k$ and $\widetilde V_k^*$, for $k\in Irr(K)$ nontrivial.
+\item The elements of $N$ having trace zero.
+\item The products $az$ with $a\in S^s$ having trace zero, and with $z\in P_1\otimes D_s$.
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+The relative commutant of a tensor product is the tensor product of the relative commutants. Write an element of $(S^s)'\cap P_2$ as a matrix over $D_s'\cap P_2$, using matrix units of $D_s$. Its entries commute with $S$, so they are scalars, by strict outerness of $\beta$. This gives the formula for $Z$, and $E_Z$ is the tensor product of the expectations onto the 2 factors.
+
+For the first assertion, $h$ is outer on $Q_0^s$ by Lemma \ref{outer}. Let $z\in(Q_0^s)'\cap P_1$ and consider the column $b$ with entries $(U_h)_{ij}z$, for a fixed $j$. Since $\alpha_h(x)U_h=U_h(x\otimes1)$, this is a solution over $P_1$ of the equation for $Q_0^s$. The expectation onto $R_0$ is a bimodule map, so it maps $b$ to a solution over $R_0$, which must vanish. In particular $\tau((U_h)_{ij}z)=0$ for all $z$, so the expectation of $(U_h)_{ij}$ onto $(Q_0^s)'\cap P_1$ vanishes, and so does that of its adjoint.
+
+For the second assertion observe that $Z\subset P_1\bar\otimes S$. The expectation onto $P_1\bar\otimes S$ is a bimodule map which kills the coefficients of the nontrivial $V_k$, and $u_0$ belongs to this algebra. For the third assertion, $N$ is a factor commuting with $Z$, so $\tau(xz)=\tau(x)\tau(z)$ for $x\in N$ and $z\in Z$. The last assertion follows from $E_{D_s}(ay)=\tau(a)y$ for $y\in D_s$.
+\end{proof}
+
+The elements in this list will be the letters of certain words. The other letters are provided by the following consequence of Popa's free independence theorem \cite{pin}.
+
+\begin{lem}\label{free}
+For every countable set $F$ of centered elements of $P$ there is a sequence of unitaries $u_m\in N$ such that
+\[
+ \lim_{m\to\infty}\tau\big(x_1u_m^{e_1}x_2u_m^{e_2}\ldots x_pu_m^{e_p}\big)=0
+\]
+for every $p\geq1$, every $x_1,\ldots,x_p\in F$ and every choice of exponents $e_i=\pm1$.
+\end{lem}
+
+\begin{proof}
+Let $w_m$ be a unitary of trace zero at the site $s+m$ of $S_1$. Then $w_m\to0$ weakly in $P_2$, so $\|E_{D_s}(xw_my)\|_2\to0$ for all $x,y\in P_2$, the algebra $D_s$ being finite dimensional. By Lemma \ref{letters} we obtain $\|E_Z(x(1\otimes w_m)y)\|_2\to0$ for elementary tensors $x,y\in P$, and then for all $x,y\in P$ by approximation in the $2$-norm with bounded sequences. By Popa's intertwining criterion \cite{pmal}, no corner of $N$ embeds into $Z$ inside $P$.
+
+Let $\omega$ be a free ultrafilter on $\mathbb N$. In Popa's theorem \cite[Theorem 0.1 (a)]{pin} take the constant sequence of inclusions $N\subset P$. The dimension hypothesis holds since $P$ is an infinite dimensional finite factor, and the preceding paragraph gives the required nonembedding at every coordinate. We have
+\[
+ (N^\omega)'\cap P^\omega=Z^\omega,\qquad
+ \|x-E_Z(x)\|_2\leq\sup_{v\in\mathcal U(N)}\|xv-vx\|_2 .
+\]
+Indeed the inequality follows by averaging, and gives the equality by choosing a unitary at each coordinate approaching the supremum. The constant sequences from $F$ are orthogonal to $Z^\omega$. Applying the theorem to their separable linear span gives a diffuse abelian subalgebra of $N^\omega$ which is free independent to $F$ relative to $Z^\omega$. Let $u$ be a Haar unitary in this subalgebra. Since $u$ and $u^*$ have trace zero, every word as in the statement, with $u$ in place of $u_m$ and cyclically permuted in order to begin with $u^{e_p}$, has zero expectation onto $Z^\omega$, and hence zero trace. Represent $u$ by a sequence of unitaries of $N$. The trace of each of the countably many words tends to zero along $\omega$, and a diagonal choice gives the sequence $u_m$.
+\end{proof}
+
+We can now state and prove the main result of this section.
+
+\begin{thm}\label{vertex}
+With the above data, there is a dense $G_\delta$ set of automorphisms $\vartheta\in Aut(Q)$ for which the following hold.
+\begin{enumerate}
+\item The action $\alpha^\vartheta$ of the dual of $G=H*_L(L\times K)$ on $R_0\bar\otimes S\simeq R$ is strictly outer.
+\item Every irreducible representation of $G$ which is not in $Irr(H)$ is outer on each of the tensor factors $S_1,\ldots,S_r$.
+\end{enumerate}
+\end{thm}
+
+\begin{proof}
+It is enough to find a dense $G_\delta$ set of automorphisms for which every reduced word is outer on each $S_j$. Indeed the second assertion then follows from Lemma \ref{words} and Lemma \ref{outer}, and it gives outerness on $R_0\bar\otimes S$ for the irreducible representations which are not in $Irr(H)$. The nontrivial ones in $Irr(H)$ are outer on $R_0\bar\otimes S$ for every $\vartheta$, by Lemma \ref{outer} again.
+
+Fix a reduced word $\rho$, an index $j$ and a column $b_0$ with entries in $R_0\otimes D_t$, for some $t$. For a finite set $I$ of sites of $S_j$ let $B_I$ be the algebra of these sites, with $d=2^{|I|}$ and with a basis $a_c$ as in Lemma \ref{average}, and put
+\[
+ f_I(\vartheta)=\frac{1}{d^2}\sum_c\tau\big(b_0^*\alpha^\vartheta_\rho(a_c)\,b_0\,a_c^*\big) .
+\]
+By Lemma \ref{average} this is the squared norm of the projection of $b_0$ on the solutions for $B_I$, which include the solutions for $S_j$. The blocks of $\alpha^\vartheta$ are compositions of blocks of $\alpha$ and $\beta$ and of $\vartheta$ and $\vartheta^{-1}$, all preserving the $2$-norm, so $f_I$ is continuous. Thus for $\varepsilon>0$ the set of automorphisms $\vartheta$ satisfying $f_I(\vartheta)<\varepsilon$ for some $I$ is open. If $\vartheta$ belongs to these sets for every $\varepsilon$ and every $b_0$ in a countable dense set of columns, then $\rho$ is outer on $S_j$. There are countably many choices of $\rho$ and $j$. By the Baire category theorem, it remains to prove that each of our open sets is dense.
+
+Consider a nonempty open subset of $Aut(Q)$. An automorphism of $Q$ agrees on any given matrix subalgebra with an inner one, so the inner automorphisms are dense. We can therefore find a unitary $u_0\in Q$, a finite set $F_0\subset Q$ and $\delta>0$ such that our open subset contains every $\vartheta$ satisfying $\|\vartheta(x)-u_0xu_0^*\|_2<\delta$ for $x\in F_0$. With the above notation, choose $s\geq t$ such that every $u_0xu_0^*$ with $x\in F_0$ is at distance less than $\delta/2$ from $A_s$. Since the unitaries $u\in N$ commute with $A_s$, the open subset contains all the automorphisms
+\[
+ \vartheta=Ad(uu_0),\qquad u\in\mathcal U(N).
+\]
+For such an automorphism the blocks of $\beta^\vartheta$ are implemented on $R_0\bar\otimes S$ by the conjugates of the unitaries $\widetilde V_k$ by $u\otimes1$, and those of $\alpha\otimes id$ are implemented by the unitaries $U_h$. Let $I$ be a set of sites of $S_j$ beyond $s$, with $d^2>\|b_0\|_2^2/\varepsilon$. Thus $B_I\subset S^s\subset N$. For $a\in B_I$ the unitary $U_{h_n}$ commutes with $a\otimes1$, and we obtain
+\[
+ \alpha^\vartheta_\rho(a)=U_{h_0}\,u\widetilde V_{k_1}u^*\,U_{h_1}\ldots U_{h_{n-1}}\,u\widetilde V_{k_n}u^*\,a\,u\widetilde V_{k_n}^*u^*\,U_{h_{n-1}}^*\ldots U_{h_1}^*\,u\widetilde V_{k_1}^*u^*\,U_{h_0}^*
+\]
+with each unitary acting on its own representation leg. Now take $a=a_c$ with $c\neq1$, and expand in matrix entries the trace appearing in $f_I(\vartheta)$. The entries of the column $U_{h_0}^*b_0$ belong to $P_1\otimes D_s$ and commute with $a$. Moving them cyclically to the left, the trace is a finite sum of traces of words
+\[
+ x_1\,u\,x_2\,u^*\,x_3\,u\,x_4\,u^*\ldots x_{p-1}\,u\,x_p\,u^*
+\]
+where $x_1$ is a product $a^*z$ with $z\in P_1\otimes D_s$, where one of the other letters is $a$ itself, and where the remaining letters are entries of the unitaries $\widetilde V_k$ with $k$ nontrivial and $U_h$ with $h\notin Irr(L)$, or of their adjoints. Here we use the definition of the reduced words. All these letters are centered, by Lemma \ref{letters}, and they do not depend on $u$.
+
+Finally, apply Lemma \ref{free} to the finite set of letters obtained for the various $c\neq1$. For the automorphisms $\vartheta_m=Ad(u_mu_0)$ all the terms of $f_I(\vartheta_m)$ with $c\neq1$ tend to zero, so $f_I(\vartheta_m)$ tends to $\|b_0\|_2^2/d^2<\varepsilon$. Thus our open subset meets the set defined by $\rho,j,b_0,\varepsilon$, as desired.
+\end{proof}
+
+\section{Products over graphs}
+
+Let $X$ be a finite graph, with a compact quantum group $K_x$ at each vertex $x$. The graph product $G_X$ of Caspers and Fima \cite{cf} is obtained by imposing on the full free product of the algebras $C^u(K_x)$ only the commutation relations between the algebras at adjacent vertices. For a graph without edges the dual of $G_X$ is the free product of the duals $\widehat K_x$, and for a complete graph it is their direct product. Thus the graph products interpolate between the free product construction of \cite[Section 8]{previous} and the tensor product construction of Section 5. These 2 constructions already cover many graphs.
+
+\begin{prop}\label{cograph}
+Let $X$ be a finite graph having no induced path on $4$ vertices. If each $\widehat K_x$ acts strictly outerly on $R$, so does the dual of the graph product $G_X$.
+\end{prop}
+
+\begin{proof}
+A graph with at least 2 vertices and no induced path on 4 vertices is disconnected or has a disconnected complement, see \cite{cls,sei}. In the first case $X$ is the union of 2 nonempty subgraphs with no edges between them, and the dual of $G_X$ is the free product of the duals of the graph products over these subgraphs. In the second case all the edges between the 2 subgraphs are present, and we obtain a direct product. The subgraphs have no induced path on 4 vertices either. We conclude by induction on the number of vertices, using \cite[Proposition 8.2 and Theorem 8.4]{previous}.
+\end{proof}
+
+The path on 4 vertices is thus the first case which is not covered. As in Section 6, an action of the dual of $G_X$ on $R$ consists of actions $\alpha^x$ of the duals $\widehat K_x$ which commute for adjacent vertices $x,y$, in the sense that
+\[
+ (\alpha^x_v\otimes id)\alpha^y_w=\Sigma(\alpha^y_w\otimes id)\alpha^x_v
+\]
+with $\Sigma$ being the flip of the 2 representation legs. The commutation is easy to arrange, by letting adjacent vertices act on different tensor factors. For strict outerness the blocks of all the nontrivial irreducible representations of $G_X$, described in \cite{cf} in terms of reduced words, must pass the test of Lemma \ref{column}. For free products this was achieved in \cite{previous} by conjugating one of the actions by a generic automorphism of $R$, using a theorem of Vaes \cite{vfree}. For graph products the automorphisms have to respect the tensor factors, and Theorem \ref{vertex} is what we need. Indeed, for any vertex $x$ we have
+\[
+ G_X=G_{X-x}*_L(L\times K_x)
+\]
+where $X-x$ is obtained by deleting $x$, and where $L$ is the graph product over the neighbors of $x$. We can therefore add the vertices one at a time, provided that the assumptions of Theorem \ref{vertex} are available at each step. This is the case under a condition on the order of the vertices.
+
+\begin{thm}\label{ordered}
+Let $X$ be a finite graph whose vertices can be listed as $x_1,\ldots,x_m$ in such a way that, for every $i$, the neighbors of $x_i$ among $x_1,\ldots,x_{i-1}$ are exactly $x_1,\ldots,x_{t_i}$, for some $0\leq t_i<i$. If each $\widehat K_x$ acts strictly outerly on $R$, so does the dual of the graph product $G_X$.
+\end{thm}
+
+\begin{proof}
+Let $G_i$ be the graph product over $x_1,\ldots,x_i$, with $G_0$ trivial. Let $S_0$ be a copy of $R$, and for $1\leq i\leq m$ let
+\[
+ S_i=S_{i,i+1}\bar\otimes S_{i,i+2}\bar\otimes\ldots\bar\otimes S_{i,m+1}
+\]
+be a tensor product of copies of $R$, with a strictly outer action $\beta^i$ of the dual of $K_{x_i}$ on $S_i$. Put $R_i=S_0\bar\otimes S_1\bar\otimes\ldots\bar\otimes S_i$. We construct by recurrence strictly outer actions $\alpha^i$ of $\widehat G_i$ on $R_i$, each extending the previous one tensored with the identity of $S_i$, such that every irreducible representation of $G_i$ which is not in $Irr(G_{i-1})$ is outer on each of the factors $S_{ij}$ with $j>i$. We also require that, for $l\leq i$, the blocks of $K_{x_l}$ act trivially on $S_0$ and on all the factors $S_{jj'}$ with $j\neq l$ and $j'\neq l$.
+
+We start with the trivial group acting on $S_0$. For the step $i$ we apply Theorem \ref{vertex} with
+\[
+ H=G_{i-1},\qquad L=G_{t_i},\qquad K=K_{x_i},\qquad R_0=R_{i-1},\qquad S=S_i
+\]
+and with $Q_0$ being the tensor product of the factors $S_{ji}$ with $t_i<j<i$. By our assumption on the order, the amalgamated free product in that theorem is $G_i$. Since $j>t_i$ in the definition of $Q_0$, the vertices of $L$ act trivially on $Q_0$. Let now $h\in Irr(H)$ be a representation which is not in $Irr(L)$, and let $j$ be minimal with $h\in Irr(G_j)$. Then $t_i<j<i$, and by recurrence $h$ is outer on $S_{ji}$ for the action $\alpha^j$. By Lemma \ref{outer} it is outer on $S_{ji}$ for the action $\alpha^{i-1}$ as well, and then on $Q_0$. Theorem \ref{vertex} gives an automorphism $\vartheta$ for which the action $\alpha^i=\alpha^\vartheta$ is strictly outer, with the required outerness on the factors $S_{ij}$. The new vertex acts on $S_i$ and on the factors $S_{ji}$ with $t_i<j<i$, and trivially on the other factors. After $m$ steps we obtain a strictly outer action of the dual of $G_X$ on $R_m\simeq R$.
+\end{proof}
+
+For the path on 4 vertices we can take the order shown below. Each dashed line joins 2 nonadjacent vertices $x_j,x_i$ with $j<i$, and carries the tensor factor $S_{ji}$ of $S_j$ on which $x_i$ acts, together with $S_i$.
+\[
+\begin{tikzpicture}[x=1.7cm,y=1cm,thick]
+\draw (1,0)--(4,0);
+\draw[magenta,dashed] (1,0) ..controls (1.5,.85) and (2.5,.85).. (3,0);
+\draw[magenta,dashed] (2,0) ..controls (2.5,.85) and (3.5,.85).. (4,0);
+\draw[magenta,dashed] (1,0) ..controls (1.6,1.9) and (3.4,1.9).. (4,0);
+\draw[fill=white] (1,0) circle(2.4pt) node[below=3pt] {$x_2$};
+\draw[fill=white] (2,0) circle(2.4pt) node[below=3pt] {$x_4$};
+\draw[fill=white] (3,0) circle(2.4pt) node[below=3pt] {$x_1$};
+\draw[fill=white] (4,0) circle(2.4pt) node[below=3pt] {$x_3$};
+\node at (1.72,.87) {$S_{12}$};
+\node at (3.28,.87) {$S_{34}$};
+\node at (2.5,1.7) {$S_{23}$};
+\end{tikzpicture}
+\]
+The graphs to which the theorem applies form a well-known class. Recall that an interval graph is the intersection graph of a finite family of compact intervals of the real line, see Lekkerkerker and Boland \cite{lb}.
+
+\begin{prop}\label{interval}
+A finite graph admits an order as in Theorem \ref{ordered} if and only if its complement is an interval graph.
+\end{prop}
+
+\begin{proof}
+Suppose that the complement of $X$ is the intersection graph of intervals $[l_x,r_x]$, and list the vertices with the numbers $r_x$ in increasing order. For $j<i$ the vertices $x_j,x_i$ are adjacent in $X$ precisely when their intervals are disjoint, which means that the right end of the interval of $x_j$ is smaller than the left end of that of $x_i$. This condition selects an initial segment of $x_1,\ldots,x_{i-1}$. Conversely, given an order as in Theorem \ref{ordered}, the intervals $[t_i+1,i]$ have the complement of $X$ as intersection graph. Indeed for $j<i$ the intervals of $x_j,x_i$ meet precisely when $j>t_i$.
+\end{proof}
+
+The path on 4 vertices is its own complement. The graph formed by 2 disjoint edges is not covered by Theorem \ref{ordered}, but it is covered by Proposition \ref{cograph}. We can close the class of complements of interval graphs under disjoint unions and joins, by the argument of that proposition. Recall that a join adds all the edges between the 2 graphs. The program \texttt{graphs.py} tests Proposition \ref{interval} using \cite{lb} and enumerates this class through 7 vertices. On 5 vertices we miss precisely the following 3 graphs.
+\[
+\begin{tikzpicture}[x=.9cm,y=.9cm,thick,magenta]
+\draw (0,0)--(4,0);
+\foreach \x in {0,1,2,3,4}{\draw[fill=white] (\x,0) circle(2.4pt);}
+\begin{scope}[shift={(6.6,.35)}]
+\draw (90:.95)--(162:.95)--(234:.95)--(306:.95)--(18:.95)--cycle;
+\foreach \a in {90,162,234,306,18}{\draw[fill=white] (\a:.95) circle(2.4pt);}
+\end{scope}
+\begin{scope}[shift={(9.2,0)}]
+\draw (0,-.45)--(0,.75)--(1,.15)--cycle;
+\draw (1,.15)--(3,.15);
+\foreach \p in {(0,-.45),(0,.75),(1,.15),(2,.15),(3,.15)}{\draw[fill=white] \p circle(2.4pt);}
+\end{scope}
+\end{tikzpicture}
+\]
+These are the path, the pentagon and the triangle with a path attached.
+
+In the proof of Theorem \ref{ordered} the assumption on the order occurs when an earlier irreducible has to be outer on the factors shared with the new vertex. Its last vertex in the chosen order might be adjacent to the new vertex, even though another letter of the irreducible is not. For the 3 graphs above there is no suitable order.
+
+We can get around this by choosing all the automorphisms in a common parameter space. For each vertex $x$ we prove a density statement by adding $x$ last. These statements can be intersected, and the induction for the next graph can then use any vertex of the smaller graph as its last one.
+
+Let now $X$ be any finite or countable graph, with vertex set $V$. Put one copy $R_x$ of $R$ at every vertex, and one copy $R_{xy}=R_{yx}$ at every unordered pair of distinct nonadjacent vertices. With one extra copy $R_*$ on which all actions are trivial, put
+\[
+ \mathcal R=R_*\bar\otimes\left(\bar\bigotimes_{x\in V}R_x\right)
+ \bar\otimes\left(\bar\bigotimes_{\{x,y\}\notin E(X)}R_{xy}\right),
+ \qquad Q_x=R_x\bar\otimes\left(\bar\bigotimes_{y\ne x,\ y\not\sim x} R_{xy}\right).
+\]
+Here and below the pairs in the tensor products have distinct entries. Fix a strictly outer action of $\widehat K_x$ on $R_x$, extend it by the identity to $Q_x$, conjugate it by $\vartheta_x\in Aut(Q_x)$ and extend by the identity to $\mathcal R$. For adjacent vertices the algebras $Q_x,Q_y$ involve disjoint sets of factors, so the 2 actions commute. Thus for every parameter
+\[
+ \vartheta\in\mathcal P=\prod_{x\in V}Aut(Q_x)
+\]
+we have an action on $\mathcal R$ of the dual of the graph product over each finite $F\subset V$. Denote this product by $G_F$, using the induced graph on $F$. The parameters and the factors are fixed once and for all, even when we pass to smaller sets $F$.
+
+For $x\in F$ let $S_x(F)$ be the tensor product of $R_x$ and the $R_{xy}$ with $y\notin F$ and $y\not\sim x$. No vertex of $F-\{x\}$ acts on these factors. We use outerness on each factor separately.
+
+\begin{thm}\label{genericgraph}
+For a dense $G_\delta$ set in $\mathcal P$, the following holds simultaneously for every finite $F\subset V$ and every $x\in F$. Each irreducible of $G_F$ outside $Irr(G_{F-\{x\}})$ is outer on $R_x$ and on each of the factors $R_{xy}$ of $S_x(F)$.
+\end{thm}
+
+\begin{proof}
+We first record that for $A,B\subset F$ we have
+\[
+ Irr(G_A)\cap Irr(G_B)=Irr(G_{A\cap B}).
+\]
+Indeed the maps on $Pol(G_F)$ applying the counit off $A$ and off $B$ are commuting retractions, with product the retraction onto $Pol(G_{A\cap B})$. Applying them to the coefficients of an irreducible gives the formula. In particular every nontrivial irreducible of $G_F$ lies outside $Irr(G_{F-\{x\}})$ for some $x\in F$.
+
+For fixed $F,x$ the condition in the statement is a $G_\delta$. To see this, fix one of the indicated factors and exhaust it by matrix algebras. For each irreducible in question, apply Lemma \ref{average} to a countable dense set of columns. The squared projection norms are continuous in all the parameters, since the block of a fixed word depends continuously on the finitely many automorphisms involved, and taking a subrepresentation is a fixed scalar compression. Their decrease to zero is a $G_\delta$ condition.
+
+We prove density by induction on $|F|$, with the empty case vacuous. Fix $x\in F$, write $A=F-\{x\}$, and let $B$ be the set of neighbors of $x$ in $A$. Take any nonempty basic open set in $\mathcal P$. Choose the parameters at the vertices of $A$ in this open set so that the induction assertion holds for $A$ and every $y\in A$ at once. This is possible by Baire's theorem, and does not constrain $\vartheta_x$.
+
+Put $S=S_x(F)$ and split off this tensor factor, writing $\mathcal R=R_0\bar\otimes S$. The old action of the dual of $H=G_A$ is trivial on $S$, and is strictly outer on $R_0$. Indeed each nontrivial irreducible is outer on some $R_y$ by the intersection formula and the induction hypothesis. A solution over $R_0$ would also be a solution over $\mathcal R$. Put
+\[
+ L=G_B,\qquad Q_0=\bar\bigotimes_{y\in A-B}R_{xy}\subset R_0,\qquad
+ Q_0\bar\otimes S=Q_x .
+\]
+An empty tensor product is scalar. The vertices in $B$ act trivially on $Q_0$. Given $h\in Irr(H)-Irr(L)$, the intersection formula gives $y\in A-B$ with $h\notin Irr(G_{A-\{y\}})$. Since $x\notin A$, the factor $R_{yx}$ occurs in $S_y(A)$. Thus $h$ is outer on $R_{yx}$ by induction, hence on $Q_0$. This verifies the relative hypothesis of Theorem \ref{vertex}.
+
+The action of $\widehat K_x$ on $S$ before conjugation is strictly outer by Lemma \ref{outer}, since it is the given action on $R_x$ tensored with the identity. To test any one factor of $S$, split $S$ into this factor and the product of the others, omitting the latter if empty. Theorem \ref{vertex} applies with $r=1$ or $2$ and always with the same space $Aut(Q_x)$ and the same initial action. Intersecting the resulting countably many dense $G_\delta$ sets, we can choose $\vartheta_x$ inside its prescribed open set. This proves density for the chosen $F,x$.
+
+Intersect over $x\in F$ to complete the induction. There are only countably many finite sets $F$, and $\mathcal P$ is a Baire space as a countable product of Polish spaces. A final intersection proves the result.
+\end{proof}
+
+We obtain the following conclusion, which contains Proposition \ref{cograph} and Theorem \ref{ordered}, and which applies to the path on 5 vertices and to the pentagon.
+
+\begin{thm}\label{allgraphs}
+For any finite or countable graph $X$, the dual of $G_X$ acts strictly outerly on $R$ if and only if each $\widehat K_x$ acts strictly outerly on $R$.
+\end{thm}
+
+\begin{proof}
+Necessity follows by restriction and Lemma \ref{column}. For sufficiency choose a parameter as in Theorem \ref{genericgraph}. On each $G_F$ the action is strictly outer by the intersection formula. The actions agree on overlaps, since the vertex maps are fixed. The polynomial algebra of the countable graph product is the increasing union over finite induced subgraphs, with the inclusions split by the counit retractions. Thus the compatible maps give an action, and every irreducible occurs at a finite stage. Lemma \ref{column} finishes the proof.
+\end{proof}
+
+There is a further point concerning this construction. The topology used above allows the conjugating automorphisms to move even a single matrix unit outside the union of all the matrix stages. We can avoid this in answering Question \ref{q:exact} for graph products.
+
+\begin{thm}\label{loc}
+For any finite or countable graph the dual of $G_X$ admits a strictly outer action as in Question \ref{q:exact} if and only if each vertex dual admits such an action.
+\end{thm}
+
+\begin{proof}
+Restriction gives necessity. For sufficiency use the fixed factors and parameter space of Theorem \ref{genericgraph}. Equip each factor $R_x$ with its given algebraic union and the other factors with ordinary matrix sites. We can view an increasing union of full matrix algebras as a union of tensor products of matrix sites, by taking successive relative commutants and omitting trivial sites. On each $Q_x$ denote the union of the local matrix algebras by $\mathcal D_x$. Replace $Aut(Q_x)$ by the group $Aut(\mathcal D_x)$ of unital $*$-automorphisms, with the topology of eventual exact agreement on any prescribed finite matrix stage, for both the automorphism and its inverse.
+
+This is a completely metrizable group. Composition is continuous since the image of any stage is contained in some stage. Use an increasing exhaustion and distance $2^{-n}$ where $n$ is the last stage of agreement in both directions, starting with the scalars. A Cauchy sequence determines 2 maps by eventual equality, which are inverse since the images of a finite matrix stage lie in a finite stage. Every automorphism preserves the unique trace and extends to the weak closure. The inclusion into the usual automorphism group is continuous by approximation. Separability of the stronger topology is unnecessary. The countable product is completely metrizable and is Baire.
+
+We check density in the proof of Theorem \ref{vertex}. In a prescribed neighborhood of $\vartheta_0$, take a matrix stage containing the prescribed domain and the $\vartheta_0^{-1}$-image of the prescribed inverse domain. The restriction of $\vartheta_0$ to this stage is implemented by a local unitary $u_0$ since both copies of the matrix algebra lie in a larger full matrix algebra. Choose the initial segments in that proof large enough to contain $u_0$, these stages and their images. Then $Ad(uu_0)$ still agrees exactly in both directions on the prescribed data for every local unitary $u$ in the tail.
+
+The estimate in Theorem \ref{vertex} is a strict inequality for a finite set of letters. Once a tail unitary gives that inequality, approximation in $2$-norm by a local tail unitary preserves it. This uses only continuity in the ordinary topology. For sites of varying dimensions one takes the product of their dimensions in place of $2^{|I|}$ and uses the usual unitary matrix basis. The weakly null tail unitaries in Lemma \ref{free} are obtained on any sequence of nontrivial matrix sites. These observations give all the same open dense sets in the stronger topology.
+
+In Theorem \ref{genericgraph} we can therefore intersect the same countably many open dense sets. When several factors are grouped together we use any enumeration of their sites. The union of the finite tensor products is independent of this enumeration. Each vertex map preserves the global algebraic union, as do finite compositions and scalar compressions. Every irreducible occurs at a finite stage, which proves the assertion.
+\end{proof}
+
+\section{Matched pairs of groups}
+
+We now have an ordinary compact group $K$ and a countable discrete group $\Gamma$ inside a second countable locally compact group $L$, with $L=K\Gamma$ and $K\cap\Gamma=\{e\}$. Thus $L=\Gamma K$ as well. The maps of multiplication in the 2 orders are homeomorphisms, since $K$ is compact and $\Gamma$ is closed and discrete. We use the notation
+\[
+ \gamma k=a_\gamma(k)b_k(\gamma),\qquad
+ a_\gamma(k)\in K,\quad b_k(\gamma)\in\Gamma .
+\]
+These are the left action on $L/\Gamma=K$ and the right action on $K\backslash L=\Gamma$. In particular $a$ preserves normalized Haar measure on $K$, as in Fima, Mukherjee and Patri \cite[Proposition 3.2]{fmp}. Equivalently, $L/\Gamma$ has its invariant probability measure, since $\Gamma$ is a uniform lattice.
+
+Write $p_{\gamma,r}$ for the characteristic function of $\{k:b_k(\gamma)=r\}$. For fixed $\gamma$ these are clopen sets, with only finitely many nonempty. The compact bicrossed product of \cite{fmp,vv} has von Neumann algebra $M=L^\infty(K)\rtimes_a\Gamma$, where $u_\gamma f u_\gamma^*=f\circ a_{\gamma^{-1}}$, and coproduct
+\[
+ \Delta(f)(k,l)=f(kl),\qquad
+ \Delta(u_\gamma)=\sum_r u_\gamma p_{\gamma,r}\otimes u_r .
+\]
+The Haar trace is the integral of the identity Fourier coefficient. For finite groups these are the Hopf algebras of Kac \cite{kac}. See Andruskiewitsch and Devoto \cite{ad} for the general theory of extensions and Natale \cite{nat} for the relation with exact factorizations of groups. We will first construct an action on a larger algebra, keeping the copy of $M$ visible.
+
+\begin{prop}\label{left}
+Let $\theta$ be a continuous trace preserving action of $L$ on a finite von Neumann algebra $N$, with a unital normal equivariant embedding of $L^\infty(L/\Gamma)$ in $N$. Put $P=N\rtimes_\theta\Gamma$, with unitaries $V_\gamma$. There is a left action $\delta:P\to M\bar\otimes P$ given by
+\[
+ \delta(x)(k)=\theta_{k^{-1}}(x)\quad(x\in N),\qquad
+ \delta(V_\gamma)=\sum_r u_\gamma p_{\gamma,r}\otimes V_r .
+\]
+It has fixed algebra $N^K$, and the natural embedding $\lambda:M\to P$ is equivariant.
+\end{prop}
+
+\begin{proof}
+The inclusion of the function algebra and $u_\gamma\to V_\gamma$ give a normal embedding $\lambda$, by the Fourier expectation and uniqueness of the invariant probability on $L/\Gamma$. On the function algebra the first formula gives $f(kl)$, so that both formulas agree with $(id\otimes\lambda)\Delta$ on the copy of $M$. In particular the proposed images of the $V_\gamma$ satisfy the group law.
+
+For covariance compare $\delta(V_\gamma)\delta(x)$ with $\delta(\theta_\gamma(x))\delta(V_\gamma)$. Moving the function on the first leg to the right of $u_\gamma$, the respective coefficients before $V_r$ on $p_{\gamma,r}$ are
+\[
+ \theta_{r k^{-1}}(x),\qquad \theta_{a_\gamma(k)^{-1}\gamma}(x).
+\]
+They agree by the matched pair identity. This proves multiplicativity on the algebraic crossed product. The map preserves the trace into the product trace, since a term of degree $\gamma\ne e$ has the same nontrivial degree in the first leg. It therefore extends normally and faithfully, by the tracial GNS construction. Coassociativity holds on $N$ by the action of $K$, and on $V_\gamma$ by equivariance of $\lambda$.
+
+Finally $(h\otimes id)\delta$ kills all nonidentity Fourier terms and on $N$ is averaging over $K$. Its range is $N^K$, as claimed.
+\end{proof}
+
+For a finite matched pair we can take $N=l^\infty(L)$ with the translation action. The program \texttt{matched.py} checks in this case the identities used above, namely that $\Delta$ and $\delta$ are multiplicative, involutive and coassociative, that the Haar trace is invariant, that $\lambda$ is equivariant and that $(h\otimes id)\delta$ is averaging over $K$. It does this for the factorizations $S_3=\mathbb Z_2\mathbb Z_3=\mathbb Z_3\mathbb Z_2$ and $S_4=S_3\mathbb Z_4=\mathbb Z_4S_3$, written with the compact group first.
+
+The remaining task is to arrange $(N^K)'\cap P=\mathbb C$ with $N$ injective. The space $L/\Gamma$ supplied the equivariant embedding. The other quotient $L/K$ will supply the function detecting all nonidentity Fourier coefficients.
+
+We use the probability space
+\[
+ Y=L/\Gamma\times\{0,1\}^{L/K}\times[0,1]
+\]
+with its invariant probability on the first factor, fair coins on the second and Lebesgue measure on the third. The action of $L$ is by left translation on the quotient and the index set, and is trivial on the interval. The set $L/K$ is countable and discrete. The interval ensures a diffuse base even for finite groups.
+
+\begin{thm}\label{matched}
+For every matched pair as above, the dual of the compact bicrossed product acts strictly outerly on $R$. More precisely, for
+\[
+ N=L^\infty(Y^{\mathbb N})\rtimes S_{fin},\qquad P=N\rtimes\Gamma
+\]
+the left action of Proposition \ref{left} satisfies $P^\delta=N^K\simeq R$ and $(N^K)'\cap P=\mathbb C$.
+\end{thm}
+
+\begin{proof}
+Act diagonally on the copies of $Y$, fixing the permutation unitaries. The action is continuous since translations are continuous on $L/\Gamma$ and every finite cylinder on the coin space has an open stabilizer. The first coordinate of the first copy of $Y$ gives the required embedding of $L^\infty(L/\Gamma)$. Apply Proposition \ref{left}.
+
+Write $Q=N^K$. We have $L(S_{fin})\subset Q$, and Lemma \ref{perms} gives $L(S_{fin})'\cap N=\mathbb C$. As $\Gamma$ fixes all the permutation unitaries, an element $\sum_\gamma x_\gamma V_\gamma$ commuting with $Q$ must have every $x_\gamma$ scalar. Now take the indicator $p$ of the event that the coin at $eK$ in the first copy is $1$. We have $p\in Q$, and
+\[
+ \|p-\theta_\gamma(p)\|_2^2=\frac12\qquad(\gamma\ne e),
+\]
+since $\gamma K\ne eK$ and the coins are independent. Commutation with $p$ gives $x_\gamma=0$ for all $\gamma\ne e$. This proves $Q'\cap P=\mathbb C$. In particular $P$ and $Q$ are factors. The algebra $Q$ is diffuse since it contains $L(S_{fin})$, and injective since it is expected in $N\simeq R$. Hence $Q\simeq R$ by Connes \cite{con}.
+
+For clarity we pass from a left action to our right action convention. Write $S$ for the involutive antipode of $M$ and $j:P\to P^{opp}$ for the canonical anti-isomorphism. With $\Sigma$ denoting the flip, put
+\[
+ \delta'=(j\otimes S)\Sigma\delta j^{-1},\qquad
+ \lambda'=j\lambda S.
+\]
+Both maps are multiplicative, and $\Delta S=\Sigma(S\otimes S)\Delta$ gives the right action identity and $\delta'\lambda'=(\lambda'\otimes id)\Delta$. The fixed algebra is $Q^{opp}$ and its relative commutant is scalar. Proposition \ref{cross} gives a genuine strictly outer action on $Q^{opp}\simeq R$.
+\end{proof}
+
+In this proof the 2 crossed products serve different purposes. Crossing by $S_{fin}$ makes a factor and keeps injectivity. Crossing by $\Gamma$ gives the implementing unitaries for the compact coaction. No amenability assumption on $\Gamma$ enters the argument. In particular one only needs injectivity before the second crossed product.
+
+The construction depends on the base. Replacing the fair coin by a nontrivial finite probability space gives further actions of $\widehat G$ on $R$, and by analogy with the result of Nicoara and Popa \cite{np} one can ask whether bases of equal Shannon entropy give conjugate actions.
+
+We now allow compatible measurable scalar cocycles in both the multiplication and the coproduct, as in Vaes and Vainerman \cite{vv} and Baaj, Skandalis and Vaes \cite{bsv}. Write $g,h$ for elements of $\Gamma$. Put $D=L^\infty(K)$ and
+\[
+ A_g f(x)=f(a_{g^{-1}}(x)),\qquad T_k f(x)=f(kx).
+\]
+Thus $T_lT_k=T_{kl}$. We specify the positions of the phases, since moving a phase through a group unitary changes its argument. We use normalized cocycles and write $M=D\rtimes_{A,c}\Gamma$, with $u_e=1$ and
+\[
+ \begin{aligned}
+ u_g f u_g^*&=A_g f,& u_g u_h&=c(g,h)u_{gh},\\
+ \Delta(f)(k,x)&=f(kx),&
+ \Delta(u_g)&=(u_g\otimes1)\big[k\to t_g(k)u_{b_k(g)}\big].
+ \end{aligned}
+\]
+Here the brackets give an element of $D\bar\otimes M$, with $t_g(k)\in\mathcal U(D)$ and $c(g,h)\in\mathcal U(D)$. This writes the coproduct multiplier between the 2 group unitaries. For instance a multiplier $V_g(k,x)$ on the far right gives $t_g(k)=A_{b_k(g)}(V_g(k,\cdot))$.
+
+More explicitly, take $G_1=\Gamma$, $G_2=K^{opp}$ in \cite[Sections 2 and 4]{vv}, with the natural antihomomorphism of $K^{opp}$ into $L$, and take the opposite coproduct. Thus the coproduct on $D$ is $f(kx)$. With the multipliers $\mathcal U,\mathcal V$ of Vaes and Vainerman, the multiplication and the opposite coproduct in their formulas read
+\[
+ \begin{aligned}
+ u_g u_h&=u_{gh}\overline{\mathcal U(g,h,\cdot)},\\
+ \Delta(u_g)&=(u_g\otimes1)\big[k\to u_{b_k(g)}\mathcal V(g,k,\cdot)\big].
+ \end{aligned}
+\]
+Indeed the first formula follows by multiplying the slices at $g,h$ of $\widetilde W=(W_1\otimes1)\mathcal U^*$ and using the first cocycle identity of \cite[Section 4]{vv}. The second follows by slicing their coproduct formula for $\widetilde W$ at $g$. Moving the 2 right multipliers to the left of the respective unitaries gives
+\[
+ c(g,h)(a_{gh}(k))=\overline{\mathcal U(g,h,k)},\qquad
+ t_g(k,a_{b_k(g)}(x))=\mathcal V(g,k,x).
+\]
+Here $t_g(k,x)=t_g(k)(x)$. We have $c(e,g)=c(g,e)=1$ and $t_e=1$. The Haar trace is the integral of the identity Fourier coefficient, since $a$ preserves measure and $b_k(g)\ne e$ for $g\ne e$, so averaging on either leg kills the terms of nonidentity degree.
+
+We will need 3 identities for the multipliers. Associativity gives
+\[
+ c(g,h)c(gh,j)=A_g(c(h,j))c(g,hj).
+\]
+For $r=b_k(g)$, coassociativity gives
+\[
+ t_g(k,a_r(l))t_g(kl,x)=t_g(k,a_r(l)x)t_r(l,x).
+\]
+Indeed in the first 2 legs move the first and second group unitaries to the left, and in the third move the group unitary to the right. The left side comes from $(\Delta\otimes id)\Delta(u_g)$, the right side from $(id\otimes\Delta)\Delta(u_g)$. In the middle leg moving past $u_r$ evaluates the function at $a_r(l)$.
+
+Next set $j=a_h(k)$, $p=a_g(j)$, $r=b_j(g)$ and $s=b_k(h)$. We have $b_k(gh)=rs$. Multiplying the 2 coproducts gives
+\[
+ c(g,h)(p)\,t_g(j)\,A_r(t_h(k))\,c(r,s)
+       =T_p(c(g,h))\,t_{gh}(k).
+\]
+Indeed the first multiplier is obtained by moving $c(g,h)$ past $u_{gh}$ in the first leg. On the other side the same move is made with $\Delta(c(g,h))$. These equalities hold almost everywhere. All the variable changes above preserve measure classes.
+
+\begin{thm}\label{tw}
+For any compatible pair of measurable scalar cocycles the dual of the compact bicrossed product acts strictly outerly on $R$. The fixed point algebra of the compact coaction can be realized as $N^K$ for an injective ${\rm II_1}$-factor $N$.
+\end{thm}
+
+\begin{proof}
+We first work on one site. Take
+\[
+ E=L^\infty(K\times\mathbb T^{\Gamma-\{e\}}\times[0,1])
+\]
+with the product probability measure. Write $z_h$ for the coordinate functions of the torus and $z_e=1$. The last factor is fixed throughout. Lift $A_g,T_p$ from $D$ to automorphisms $F_g,B_p$ of $E$ by setting
+\[
+ F_g(z_h)=c(g,h)z_{gh}z_g^*,\qquad
+ B_{a_g(k)}(z_g)=t_g(k)z_{b_k(g)}.
+\]
+For fixed $p$ and each $g$ in the second formula take $k=a_{g^{-1}}(p)$. Then $b_k(g)=b_p(g^{-1})^{-1}$, so the change of indices is a permutation fixing $e$. The map $z_h\to z_{gh}z_g^*$ on coordinates is also a torus automorphism, with inverse given by $g^{-1}$. Fiberwise multiplication by phases preserves Haar measure, proving the assertion about automorphisms for almost every parameter.
+
+The group cocycle identity for $c$ gives $F_gF_h=F_{gh}$ exactly. On applying $B_{a_r(l)} B_{a_g(k)}$ to $z_g$, with $r=b_k(g)$, the result differs from $B_{a_g(kl)}(z_g)$ by the scalar $t_g(k,a_r(l))$, by the coassociativity identity. Here $a_g(kl)=a_g(k)a_r(l)$. Finally, with $j,p,r,s$ as in the multiplication formula, we have
+\[
+ \begin{aligned}
+ B_pF_g(z_h)&=T_p(c(g,h))\,t_{gh}(k)t_g(j)^*z_{rs}z_r^*,\\
+ F_rB_j(z_h)&=A_r(t_h(k))\,c(r,s)z_{rs}z_r^* .
+ \end{aligned}
+\]
+Their ratio is the scalar $c(g,h)(p)$. On $D$ the 2 maps agree since $T_p A_g=A_rT_j$. For fixed $g,j$ the calculation applies to every $h$ by taking $k=a_{h^{-1}}(j)$. In particular the errors are rotations of the individual circle coordinates by constants, independent of the point in $K$.
+
+\medskip
+\noindent{\em Removing the scalar errors.} Put
+\[
+ \widetilde N=E^{\bar\otimes\mathbb N}\rtimes S_{fin},\qquad
+ N=\widetilde N^{\mathbb T^{\Gamma-\{e\}}}.
+\]
+The torus rotates a given coordinate by the same scalar at every site and fixes the permutation unitaries. Both lifts normalize the rotation group, since their action on the torus has a fixed group automorphism as linear part. Extend the lifts diagonally, fixing the permutation unitaries, and use the same letters for these extensions. By Lemma \ref{perms}
+\[
+ L(S_{fin})'\cap\widetilde N=\mathbb C,\qquad \widetilde N\simeq R.
+\]
+Thus $N$ is an expected diffuse factor and is isomorphic to $R$. On $N$ all the scalar errors disappear. In particular
+\[
+ B_q B_p=B_{pq},\qquad B_{a_g(k)}F_g=F_{b_k(g)}B_k .
+\]
+Indeed for the second equality the ratio on each generator is a scalar independent of the site, so the 2 maps differ by composition with a diagonal rotation on the input. The same argument applies to the first equality.
+
+The first identity holds initially for almost all pairs. The maps of the parameters into the automorphism group are measurable, as one sees first on products of coordinate functions and permutation unitaries, then by density. The substitutions $(k,l)\to(a_g(k),a_{b_k(g)}(l))$ preserve product Haar measure and there are only countably many coordinates. We can take a continuous version on $N$. To see this, for an almost everywhere homomorphism $f$ of $K$ into the Polish group $Aut(N)$ consider the map
+\[
+ p\to \big[q\to f(q)^{-1}f(qp)\big]
+\]
+into measurable functions with convergence in measure. It is continuous by continuity of translation in measure. Its values are constant functions almost everywhere in $p$, hence everywhere by closedness. The constants give a continuous version agreeing with $f$ almost everywhere, and the homomorphism identity follows by continuity and full support of Haar measure. Apply this to $p\to B_{p^{-1}}|_N$. The second identity is still valid almost everywhere.
+
+\medskip
+\noindent{\em Restoring the 2 multipliers.} Write $f^{(1)}$ for the first copy of $f$. Although $z_g^{(1)}$ need not be in $N$, it normalizes $N$, being an eigenvector for the rotations. Set
+\[
+ \theta_g=Ad(z_g^{(1)}) F_g|_N .
+\]
+The formulas on the first site give
+\[
+ \begin{aligned}
+ \theta_g\theta_h&=Ad(c(g,h)^{(1)})\theta_{gh},\\
+ B_{a_g(k)}\theta_g&=Ad(t_g(k)^{(1)})\theta_{b_k(g)} B_k .
+ \end{aligned}
+\]
+The first copy of $D$ is in $N$ and the maps there are $A_g,T_k$. Thus $c^{(1)}$ satisfies the genuine cocycle identity for $\theta$. Form the tracial twisted crossed product $P=N\rtimes_{\theta,c^{(1)}}\Gamma$, with unitaries $V_g$. We obtain a trace preserving normal embedding $\lambda:M\to P$ by $f\to f^{(1)}$, $u_g\to V_g$, using the Fourier expectations. Put
+\[
+ \delta(y)(k)=B_k(y)\quad(y\in N),\qquad
+ \delta(V_g)=(id\otimes\lambda)\Delta(u_g).
+\]
+The definitions agree on the copy of $D$. The images of the $V_g$ satisfy the twisted multiplication relations since $\lambda$ embeds $M$ and $\delta$ agrees with $(id\otimes\lambda)\Delta$ on the first copy of $D$. For covariance, after taking $u_g$ out on the left in the first leg, the required equality is
+\[
+ t_g(k)^{(1)}V_r B_k(y)=B_{a_g(k)}(\theta_g(y))\,t_g(k)^{(1)} V_r,
+ \qquad r=b_k(g).
+\]
+This follows from the second formula for $\theta$ above. The map preserves the trace since nonidentity Fourier terms have nonidentity degree in the first leg. It therefore extends normally and faithfully. Coassociativity holds on $N$ by the law of the $B_k$, and on $\lambda(M)$ by construction. The Haar expectation kills the terms of nonidentity degree and averages $B_k$ on $N$, so $P^\delta=N^K$.
+
+\medskip
+\noindent{\em Minimality.} If $\sum_g x_g V_g$ commutes with $N^K$, compare coefficients against every permutation unitary $w$. Since $B_k$ and $F_g$ fix $w$, we get
+\[
+ w x_g z_g^{(1)}=x_g z_g^{(1)} w .
+\]
+Hence $x_g z_g^{(1)}$ is scalar in $\widetilde N$. For $g\ne e$ it transforms by a nontrivial character of the torus, so it is zero. For $g=e$ this says that $x_e$ is scalar. Thus $(N^K)'\cap P=\mathbb C$. Since $N^K$ is expected in $N$ and contains $L(S_{fin})$, it is a diffuse injective factor. Passing to the opposite algebra as in Theorem \ref{matched} and applying Proposition \ref{cross} gives a genuine strictly outer action.
+\end{proof}
+
+For example take $K=\Gamma=\mathbb Z_2^2$ with both matching actions trivial and put
+\[
+ c(g,h)(x)=(-1)^{g_1h_2x_1},\qquad t_g(k,x)=(-1)^{g_1k_1x_2}.
+\]
+Bilinearity in $g,h$ and in $k,x$ gives the 2 cocycle identities. Additivity of the exponents in $x$ for $c$ and in $g$ for $t$ gives compatibility. With $e_1,e_2$ the standard generators, $u_{e_1}$ and $u_{e_2}$ do not commute, and $\Delta(u_{e_1})$ is not invariant under the flip.
+
+The program \texttt{cocycles.py} checks the 3 identities, the coproduct on the basis $u_g d_k$ with $d_k$ the point mass at $k$, and the formulas on the circle coordinates for this example and for other finite pairs.
+
+\section{Examples without a model}
+
+To see why one might want both group actions in the construction, we look at the inner faithful representations of $C^u(G)$, for the compact bicrossed product $G$ of a matched pair as in Section 9, with trivial cocycles. The matrix with entries $u_sp_{s,r}$, indexed by the orbit of an element $\gamma$ under the action $b$ of $K$, is a finite dimensional unitary representation of $G$, and $u_\gamma$ is the sum of the entries on its row $\gamma$. Thus the group algebra of $\Gamma$ lies inside $Pol(G)$.
+
+\begin{prop}\label{nomodel}
+If $C^u(G)$ has an inner faithful representation into $R$, then $\Gamma$ embeds in $\mathcal U(R)$.
+\end{prop}
+
+\begin{proof}
+By Proposition \ref{faithful} the $*$-algebra $Pol(G)$ embeds in $R$, and the unitaries $u_\gamma$ multiply according to $\Gamma$.
+\end{proof}
+
+This obstruction is not carried by the $1$-dimensional representations, which are as follows.
+
+\begin{lem}\label{grouplike}
+The $1$-dimensional unitary representations of $G$ are the elements $u_\gamma\chi$, with $\gamma\in\Gamma$ fixed by the action $b$ of $K$, and with $\chi$ a continuous character of $K$.
+\end{lem}
+
+\begin{proof}
+Let $g=\sum_\gamma u_\gamma f_\gamma$ be a unitary of $M$ with $\Delta(g)=g\otimes g$, where $f_\gamma\in L^\infty(K)$. Comparing the Fourier coefficients of bidegree $(\gamma,r)$ gives
+\[
+ p_{\gamma,r}(k)f_\gamma(kl)=f_\gamma(k)f_r(l)
+\]
+for almost every $k,l$. Choose $\gamma$ with $f_\gamma\ne0$. For $k$ in the support of $f_\gamma$ we get $f_r=0$ for every $r\ne b_k(\gamma)$. Since $f_\gamma\ne0$, this forces $b_k(\gamma)=\gamma$ on that support, and $f_r=0$ for $r\ne\gamma$. Thus $g=u_\gamma f_\gamma$, and $f_\gamma$ has modulus $1$ by unitarity. The clopen set $\{k:b_k(\gamma)=\gamma\}$ has then full measure, so it is $K$, and the above equation becomes $f_\gamma(kl)=f_\gamma(k)f_\gamma(l)$. A measurable solution of modulus $1$ coincides almost everywhere with a continuous character. Conversely the elements in the statement satisfy $\Delta(g)=g\otimes g$.
+\end{proof}
+
+For the finite matched pairs considered in Section 9, the program \texttt{matched.py} confirms this count, by computing the abelianization of the dual algebra. We can now give the example. Let $\Lambda$ be the group of Thom \cite{thom} from \cite[Section 7]{previous}. It is finitely generated, has property (T), and is not residually finite. By Kirchberg's theorem \cite{kir} it does not embed in $\mathcal U(R)$, as explained in \cite{previous}.
+
+Let $\Gamma$ be the free product of 5 copies of $\Lambda$, and let $F=A_5$ act on $\Gamma$ by permuting the copies. Put $T=\Gamma\rtimes F$ and let $T$ act on the set $\Gamma$ by $(\gamma,f)i=\gamma f(i)$. Take
+\[
+ B=A_5^\Gamma,\qquad L=B\rtimes T,\qquad K=B\rtimes F ,
+\]
+where $T$ permutes the copies of $A_5$. We view $\Gamma$ as the group of translations in $T$.
+
+\begin{prop}\label{example}
+The resulting compact bicrossed product $G$ has nontrivial matching actions in both directions, and no nontrivial $1$-dimensional representation. Its dual acts strictly outerly on $R$, but $C^u(G)$ has no inner faithful representation into $R$.
+\end{prop}
+
+\begin{proof}
+Every element $(b,\gamma,f)$ factors uniquely as $(b,e,f)(1,f^{-1}(\gamma),e)$. In the notation of Section 9 this gives
+\[
+ a_\gamma(b,f)=(\gamma\cdot b,f),\qquad
+ b_{(b,f)}(\gamma)=f^{-1}(\gamma).
+\]
+Thus the shift and the permutation of the copies both occur, and Theorem \ref{matched} gives the action. Since $\Gamma$ contains $\Lambda$, there is no inner faithful representation into $R$, by Proposition \ref{nomodel}.
+
+A nontrivial element of $\Gamma$ is a reduced word, whose first letter belongs to one of the 5 copies of $\Lambda$. A permutation moving this copy does not fix the word, so only the unit of $\Gamma$ is fixed by $K$. A continuous character of $K$ is trivial on $F$ and on the copies of $A_5$ in $B$, since $A_5$ is perfect, and these generate a dense subgroup of $K$. Lemma \ref{grouplike} gives the assertion on the $1$-dimensional representations.
+\end{proof}
+
+The base $A_5$ can be replaced by any nontrivial second countable compact group without nontrivial continuous characters.
+
+The converse of Proposition \ref{nomodel} fails as well. We will construct a matched pair for which $\Gamma$ embeds in $\mathcal U(R)$, while $C^u(G)$ has no inner faithful representation into $R$. It will suffice to use a permutation action on a compact abelian group, with trivial right matching action. The same group will show that the invariant traces discussed in Section 5 need not exist, this time by using a group dual. For the regular shift we have the following related problem.
+
+\begin{question}\label{q:model}
+For which countable subgroups $\Gamma$ of $\mathcal U(R)$ does the restricted wreath product $\mathbb Z_2^{(\Gamma)}\rtimes\Gamma$ embed in $\mathcal U(R)$?
+\end{question}
+
+This is the case $K=\mathbb Z_2^\Gamma$, with $\Gamma$ acting by the shift and with $b$ trivial, where $G$ is the dual of the wreath product. This works for residually amenable groups. Indeed, any finite subset of $\Gamma$ injects into an amenable quotient, by taking the image in a finite product of quotients. Summing over the fibers gives homomorphisms to amenable wreath products which separate points. Recall that residually amenable groups embed in $\mathcal U(R)$ by taking a direct sum of the corresponding regular representations, see also Dudko and Grigorchuk \cite{dg}.
+
+The input for our example is a theorem of Robertson \cite{rob}, see also Valette \cite{val}. For a discrete group with property (T), the image of any homomorphism into $\mathcal U(R)$ has compact closure in the strong topology, or equivalently in the $2$-norm. We recall the argument in our setting.
+
+\begin{lem}\label{compactimage}
+Let $\Xi$ have property (T) and let $\pi:\Xi\to\mathcal U(R)$ be a homomorphism. Then $\pi(\Xi)$ is relatively compact in the $2$-norm.
+\end{lem}
+
+\begin{proof}
+On $L^2(R)$ let $p_n$ be the projection onto the algebra of the first $n$ matrix sites, of vector space dimension $r_n$. Put $\xi_n=r_n^{-1/2}p_n$ in the Hilbert space of Hilbert--Schmidt operators. For left multiplication $L_x$ we have
+\[
+ \|L_x\xi_n\|_{HS}=\|\xi_n L_x\|_{HS}=\|x\|_2 ,
+\]
+by evaluating on a trace orthonormal basis of unitaries of the matrix algebra, and taking adjoints. Hence $\|[L_x,\xi_n]\|_{HS}\to0$ for every $x\in R$, by approximation by local elements. For conjugation by $L_{\pi(g)}$ the unit vectors $\xi_n$ are almost invariant. Property (T), applied on the orthogonal complement of the invariant vectors, gives invariant Hilbert--Schmidt operators $\eta_n$ with $\|\xi_n-\eta_n\|_{HS}\to0$.
+
+For fixed $n$ the set of $L_{\pi(g)}\eta_n$ is relatively compact in Hilbert--Schmidt norm. Indeed the spectral projections of $|\eta_n|$ above positive thresholds have finite rank and commute with the representation. Truncation gives a uniform approximation with range in a fixed finite dimensional space and with fixed finite dimensional domain of support. For any prescribed accuracy choose $n$ with $\eta_n$ sufficiently close to $\xi_n$. A finite net for the orbit of $\eta_n$ then gives a finite net, up to twice this error, for the orbit of $\xi_n$. The latter has exactly the distances of $\pi(\Xi)$ by the displayed identity. This proves total boundedness.
+\end{proof}
+
+We use $\Xi=SL_4(\mathbb Z)$, which has property (T) by Kazhdan's theorem, see Bekka, de la Harpe and Valette \cite[Theorem 4.2.5]{bhv}. The element $-1_4$ is central and is a product of elementary matrices. We will arrange for this same element to occur in an infinite family of finite quotients.
+
+\begin{thm}\label{counter}
+There is a countable group $\Lambda$ embedding in $\mathcal U(R)$ and an automorphism $\theta$ of $\Lambda$ such that $\Lambda\rtimes_\theta\mathbb Z$ does not embed in $\mathcal U(R)$. Moreover, this last group is of the form
+\[
+ \mathbb Z_2^{(I)}\rtimes\Gamma
+\]
+for a finitely generated group $\Gamma$ embedding in $\mathcal U(R)$ and acting transitively on a countable set $I$. Here the parentheses indicate a direct sum.
+\end{thm}
+
+\begin{proof}
+Choose integers $m_j\geq3$, indexed by $j\in\mathbb Z$, in which every integer at least $3$ occurs. Let $F_j$ be the image of $\Xi$ modulo $m_j$ and let $z_j$ be the image of $-1_4$. Each $z_j$ has order $2$. Put
+\[
+ D=\bigoplus_{j\in\mathbb Z}\Xi,\qquad
+ C=\left\{\prod_j z_j^{e_j}: e_j\in\{0,1\},\ \sum_j e_j\ \text{finite and even}\right\},
+ \qquad B=\left(\bigoplus_{j\in\mathbb Z}F_j\right)/C .
+\]
+Thus $C$ is central and the images of all the $z_j$ are the same element $z\ne1$ in $B$. The group $B$ is locally finite. Denote by $q:D\to B$ the quotient obtained by reducing each coordinate and by $\sigma$ the shift on $D$ taking copy $j$ to copy $j+1$.
+
+Let $I=\mathbb Z\times B$. The group $\Gamma=D\rtimes_\sigma\mathbb Z$ acts on $I$ by
+\[
+ d(n,b)=(n,q_n(d)b),\qquad q_n=q\sigma^{-n},\qquad
+ s(n,b)=(n+1,b),
+\]
+where $d\in D$ and $s$ generates $\mathbb Z$. Indeed $q_{n+1}(\sigma(d))=q_n(d)$. This action is transitive by surjectivity of the $q_n$, and $\Gamma$ is generated by $s$ and a finite generating set of copy $0$ of $\Xi$. Now put
+\[
+ A=\mathbb Z_2^{(I)},\qquad \Lambda=A\rtimes D,\qquad
+ W=A\rtimes\Gamma=\Lambda\rtimes_\theta\mathbb Z ,
+\]
+where $\theta$ shifts the first coordinate of $I$ and acts by $\sigma$ on $D$. Write $a_{n,b}$ for the generator at $(n,b)$.
+
+We check the $2$ positive assertions. The group $D$ is residually finite by reduction in individual coordinates, hence embeds in $\mathcal U(R)$ by taking a direct sum of finite dimensional representations. For every $n$ there is a homomorphism
+\[
+ \Lambda\to\mathbb Z_2^{(B)}\rtimes B,\qquad
+ (a,d)\to(a|_{\{n\}\times B},q_n(d)).
+\]
+The target is locally finite. A finite set involves a finite subgroup of $B$ and finitely many coordinates with finite orbits under this subgroup. Its group von Neumann algebra is therefore hyperfinite, and embeds in $R$ by Lemma \ref{perms}, with a diffuse tensor factor added if necessary. The displayed homomorphisms together with the projection onto $D$ separate the elements of $\Lambda$. Taking a countable direct sum gives the required embedding of $\Lambda$.
+
+To embed $\Gamma$, take a faithful unitary representation of $\Xi$ in $R$ with no nonidentity element scalar, by using the finite quotients and adding the trivial representation. Place copies in the tensor factors of $R^{\bar\otimes\mathbb Z}$. This embeds $D$, since a finite tensor product of unitaries can equal $1$ only when every factor is scalar. The shift is implemented in the crossed product by $\mathbb Z$, which is finite and injective, so again we obtain an embedding into $\mathcal U(R)$.
+
+Suppose now that $\pi:W\to\mathcal U(R)$ is a homomorphism. In copy $0$ of $\Xi$ put $e_{ij}=1_4+E_{ij}$ for $i\ne j$. By Lemma \ref{compactimage} there are integers $k_l\to\infty$ such that
+\[
+ \pi(e_{ij}^{k_l})\to1\qquad(ij=12,21,34,43)
+\]
+in $2$-norm. Indeed take differences of widely separated exponents along a convergent subsequence of the simultaneous powers in a compact group. Consider
+\[
+ g(k)=(e_{12}^{k}e_{21}^{-k}e_{12}^{k})^2
+       (e_{34}^{k}e_{43}^{-k}e_{34}^{k})^2 .
+\]
+Then $\pi(g(k_l))\to1$. On the other hand $g(1)=-1_4$, since on each of the $2$ coordinate planes the product before squaring is a quarter turn. For $k_l\geq4$ choose $n_l$ with $m_{-n_l}=k_l-1$. Reduction modulo $k_l-1$ gives $g(k_l)=g(1)$ in this quotient. Hence
+\[
+ q_{n_l}(g(k_l))=z,\qquad
+ [g(k_l),a_{n_l,1}]=a_{n_l,z}a_{n_l,1}
+                  =s^{n_l}(a_{0,z}a_{0,1})s^{-n_l}.
+\]
+Here $[x,y]=xyx^{-1}y^{-1}$. In the unitary group the distance of such a commutator from $1$ is at most twice the distance of $x$ from $1$, uniformly in $y$. Conjugation preserves this distance, so $\pi(a_{0,z}a_{0,1})=1$. The element is nontrivial since $z\ne1$. This proves the theorem.
+\end{proof}
+
+The use of the same involution $z$ in all the quotients is important. It makes the commutators in the proof conjugate to a single nonidentity element, while the moduli used to produce them tend to infinity. The file \texttt{central.py} checks the matrix identity, the parity quotient and the shift convention on finite examples.
+
+\begin{cor}\label{negative}
+There is a group dual $K$ with an automorphism $\theta$ having an infinite orbit in $Irr(K)$, such that $C^u(K)$ has an inner faithful representation into $R$ but no $\theta$-invariant trace as in Theorem \ref{invariant}. There is also a matched pair with $K$ compact abelian and with trivial right matching action, such that $\Gamma$ embeds in $\mathcal U(R)$ but $C^u(G)$ has no inner faithful representation into $R$.
+\end{cor}
+
+\begin{proof}
+First take $K=\widehat\Lambda$ with the automorphism induced by $\theta$. It has an infinite orbit, for instance the orbit of $a_{0,1}$. The algebra $C^*(\Lambda)$ has an inner faithful representation into $R$, whereas $C^*(\Lambda\rtimes_\theta\mathbb Z)$ does not, by Theorem \ref{counter}. Proposition \ref{models} then excludes the invariant trace.
+
+Next take $K=\widehat A=\mathbb Z_2^I$ with $\Gamma$ permuting the coordinates. The matched pair comes from $K\rtimes\Gamma$ as an ordinary locally compact group. The resulting compact quantum group is the dual of $A\rtimes\Gamma$, by Fourier transformation on $A$. Thus $\Gamma$ embeds in $\mathcal U(R)$ and the full algebra of the bicrossed product has no inner faithful representation into $R$.
+\end{proof}
+
+In both cases the discrete group $W$ still acts outerly by its Bernoulli shift. In particular the failure of the invariant trace does not give a negative answer to Question \ref{q:cyclic}. The set $I$ in the example is transitive with a nontrivial stabilizer, whereas Question \ref{q:model} concerns a trivial stabilizer.
+
+For groups with property (T) we can give a complete answer for infinite transitive permutation actions. Recall that $H\subset\Gamma$ is closed in the profinite topology if it is an intersection of subgroups of finite index. Compare the residual finiteness criterion of Cornulier \cite[Proposition 1.7]{corw}.
+
+\begin{prop}\label{wreathcriterion}
+Let $\Gamma$ have property (T), let $H\subset\Gamma$ have infinite index and let $B$ be a nontrivial countable group. Then
+\[
+ B^{(\Gamma/H)}\rtimes\Gamma\ \text{embeds in }\mathcal U(R)
+\]
+if and only if $\Gamma$ is residually finite, $H$ is closed in the profinite topology of $\Gamma$ and $B$ is abelian.
+\end{prop}
+
+\begin{proof}
+Suppose we have an embedding $\pi$. By Lemma \ref{compactimage} the closure $C$ of $\pi(\Gamma)$ is a compact group. By Peter--Weyl its finite dimensional representations separate points. Since $\Gamma$ is finitely generated by property (T), the theorem of Malcev \cite{mal} on finitely generated linear groups gives residual finiteness of $\Gamma$.
+
+Write $b_x$ for the copy of $b\in B$ at $x\in\Gamma/H$. Choose $g_i$ in distinct cosets with $\pi(g_i)$ convergent in $C$. Then $\pi(g_i^{-1}g_{i+1})\to1$, while $g_i^{-1}g_{i+1}\notin H$. For any $b,c\in B$ we therefore have
+\[
+ \pi(b_{g_i^{-1}g_{i+1}H})\to\pi(b_H).
+\]
+Each term on the left commutes with $\pi(c_H)$ since the coordinates are distinct. Passing to the limit and using injectivity proves that $B$ is abelian.
+
+Fix $b\ne1$ and $g\notin H$. In the conjugation representation of $C$ on $L^2(R)$ the vector $\pi(b_H)$ is fixed by $\pi(H)$ and moved by $\pi(g)$. Projecting onto a suitable finite dimensional invariant subspace gives a vector $v$ with the same property. Denote the resulting representation of $\Gamma$ by $\rho$. In the affine group of this space consider the subgroup generated by $\rho(\Gamma)$ and the translation $t_v$ by $v$. This is a finitely generated linear group, by using one more dimension. In it
+\[
+ [\rho(h),t_v]=1\quad(h\in H),\qquad [\rho(g),t_v]\ne1 .
+\]
+Apply Malcev's theorem again to preserve the second inequality in a finite quotient. The inverse image in $\Gamma$ of the centralizer of the image of $t_v$ contains $H$, has finite index and misses $g$. This proves the required closedness.
+
+Conversely, the projection onto $\Gamma$ takes care of elements with nontrivial group component. Given a nonzero finitely supported function on $\Gamma/H$ with values in $B$, choose a finite index subgroup $\Gamma_0$ containing $H$ such that $\Gamma/H\to\Gamma/\Gamma_0$ is injective on its support. This is possible by taking a finite intersection. As in \cite{corw}, summing over the fibers gives an equivariant homomorphism, and hence a map
+\[
+ B^{(\Gamma/H)}\rtimes\Gamma\to B^{\Gamma/\Gamma_0}\rtimes Sym(\Gamma/\Gamma_0)
+\]
+which detects our function. The target is countable amenable, so its group von Neumann algebra embeds in $R$. A countable direct sum of the resulting representations finishes the proof.
+\end{proof}
+
+For $B=\mathbb Z_2$ this is exactly residual finiteness of the wreath product, by Cornulier \cite{corw}. For abelian $B$ the proof needs no finite quotients of $B$. Taking $H$ trivial answers Question \ref{q:model} positively for groups with property (T), since embeddability in $\mathcal U(R)$ then implies residual finiteness, see Kirchberg \cite{kir} and Thom \cite[Theorem 1.1]{thom}. The group $\Gamma$ in Theorem \ref{counter} maps onto $\mathbb Z$, so it does not have property (T).
+
+For arbitrary $\Gamma$ we can recover the stabilizer from a single projection. Tensor powers will separate any finite family of distinct commuting translates.
+
+\begin{prop}\label{projection}
+Let $\Gamma$ be a countable group, $H\subset\Gamma$ a subgroup and $B$ a nontrivial countable abelian group. Then $B^{(\Gamma/H)}\rtimes\Gamma$ embeds in $\mathcal U(R)$ if and only if there are an embedding $u:\Gamma\to\mathcal U(R)$ and a nonzero projection $p\in R$ such that
+\[
+ p(u_g p u_g^*)=(u_g p u_g^*)p\quad(g\in\Gamma),\qquad
+ H=\{g\in\Gamma:u_g p u_g^*=p\}.
+\]
+In particular the condition is independent of $B$.
+\end{prop}
+
+\begin{proof}
+Restrict an embedding to $\Gamma$ to obtain $u$. For $b\ne1$ in $B$ the unitary representing $b_H$ has stabilizer $H$ and commuting translates. Take countably many spectral projections generating its algebra, including the identity. Their stabilizers intersect in $H$. Take their direct sum and the corresponding copies of $u$ in orthogonal corners of $R$ summing to $1$.
+
+Conversely, put $p_{gH}=u_g p u_g^*$. These are distinct commuting projections of the same trace. Fix an embedding $v:B\to\mathcal U(R)$, available by amenability. For every $n\geq1$ we have a representation into $R^{\bar\otimes n}\bar\otimes R$ given by
+\[
+ g\to u_g^{\otimes n}\otimes1,\qquad b_x\to 1+p_x^{\otimes n}\otimes(v_b-1).
+\]
+Indeed the second formula acts by $v_b$ on the indicated projection and by the identity on its complement. The images of the different copies of $B$ commute and covariance is immediate.
+
+It suffices to separate the elements of the base group, since we also have the projection onto $\Gamma$. Let $F\subset\Gamma/H$ be the support of a nonidentity element and choose $x\in F$. For $|F|\geq2$ take $n=|F|-1$ and put
+\[
+ q=\bigotimes_{y\in F-\{x\}}p_x(1-p_y).
+\]
+Each factor is nonzero by equality of the traces and distinctness. Thus $q\ne0$, $q\leq p_x^{\otimes n}$ and $q p_y^{\otimes n}=0$ for every other $y\in F$. For $F=\{x\}$ take $n=1$ and $q=p_x$. On $q\otimes1$ the image detects the value at $x$. A direct sum over $n$, together with the representation through $\Gamma$, finishes the proof.
+\end{proof}
+
+Thus Question \ref{q:model} asks when some embedding of $\Gamma$ in $\mathcal U(R)$ acts faithfully by conjugation on an abelian von Neumann subalgebra of $R$. In one direction use the algebra generated by the translates of $p$. Conversely, for each $g\ne1$ choose a projection moved by $g$. Take their direct sum as above, including the identity. The stabilizer is trivial.
+
+\section{Twisting the compact side}
+
+We next show that we can deform the preceding actions. We use a unitary $J\in M\bar\otimes M$ satisfying
+\[
+ J_{12}(\Delta\otimes id)J=J_{23}(id\otimes\Delta)J .
+\]
+Thus $\Delta_J(x)=J\Delta(x)J^*$. This operation differs from twisting the coproduct of the discrete dual, considered by Vaes \cite{vae} and in \cite[Section 5]{previous}.
+
+We recall the results on projective representations needed here. By De Commer \cite[Proposition 5.1]{dc} and De Commer, Martos and Nest \cite[Section 3.3]{dmn}, $G_J$ is compact with tracial Haar state. In particular $J$ is of finite type. By \cite[Definitions 3.8 and 3.30, Lemma 3.31 and Remark 3.37]{dmn} there are finite dimensional unitary matrices $U\in M_n(\mathbb C)\bar\otimes M$ and $S\in M_m(\mathbb C)\bar\otimes M$ with
+\[
+ (id\otimes\Delta)U=U_{12}U_{13}(1\otimes J),\qquad
+ S_{12}S_{13}=(1\otimes J)(id\otimes\Delta)S .
+\]
+We use the letter $S$ here for a matrix, independently of the antipode in Section 9. The 2 orientations will play different roles.
+
+\begin{lem}\label{transport}
+Let $\delta:P\to P\bar\otimes M$ be a minimal action on a ${\rm II_1}$-factor. For a unitary $X\in P\bar\otimes M$ satisfying
+\[
+ X_{12}(\delta\otimes id)X=(1\otimes J)(id\otimes\Delta)X
+\]
+the map $\delta_X=Ad(X)\delta$ is a minimal action of $G_J$.
+\end{lem}
+
+\begin{proof}
+Substituting the displayed relation in $(\delta_X\otimes id)\delta_X$ gives $(id\otimes\Delta_J)\delta_X$. For minimality use the equivalence with strict outerness for compact actions and the commutant criterion of Vaes \cite[Proposition 2.7]{vae}. In the standard representation of $M$ it reads
+\[
+ \delta(P)'\cap(P\bar\otimes B(L^2(M)))=1\otimes M'.
+\]
+Conjugation by $X$ leaves the right side pointwise fixed. The same standard form serves for both coproducts, so this gives the criterion for $\delta_X$.
+\end{proof}
+
+All compact actions here preserve the trace. Indeed averaging the trace with the Haar trace gives a tracial state, hence the original trace by uniqueness, and Haar invariance gives the assertion.
+
+\begin{thm}\label{twisted}
+If $\widehat G$ acts strictly outerly on $R$, so does $\widehat{G_J}$, with the same crossed product up to isomorphism. The new fixed point algebra for the compact dual action embeds unitally and normally in $M_n(\mathbb C)\bar\otimes R$, with $n$ as above.
+\end{thm}
+
+\begin{proof}
+Put $P=R\rtimes\widehat G$, let $\delta$ be the dual action and $\lambda:M\to P$ the canonical embedding. Take $X=(\lambda\otimes id)J$. The cocycle relation and equivariance give the hypothesis of Lemma \ref{transport}. Moreover
+\[
+ \delta_X\lambda=(\lambda\otimes id)\Delta_J .
+\]
+It remains to identify $Q=P^{\delta_X}$. The key point is that the matrix $v=(id\otimes\lambda)U$ satisfies
+\[
+ (id\otimes\delta)v=v_{12}U_{13}X_{23}.
+\]
+For $y\in Q$ we have $\delta(y)=X^*(y\otimes1)X$. Substitution gives
+\[
+ (id\otimes\delta)\big(v(1\otimes y)v^*\big)
+ =v_{12}U_{13}(1\otimes y\otimes1)U_{13}^*v_{12}^*
+ =v_{12}(1\otimes y\otimes1)v_{12}^* .
+\]
+Consequently $y\to v(1\otimes y)v^*$ embeds $Q$ into $M_n(\mathbb C)\bar\otimes P^\delta$. The latter algebra is injective and finite, so the trace preserving expectation gives injectivity of $Q$. By minimality $Q'\cap P=\mathbb C$. Thus $Q$ is a factor and cannot be a matrix algebra, since in that case its matrix units would give $P=Q\bar\otimes(Q'\cap P)$. We obtain $Q\simeq R$ by Connes \cite{con}. Proposition \ref{cross} applied to $\delta_X,\lambda$ finishes the proof.
+\end{proof}
+
+Here $J^*$ is a cocycle for $\Delta_J$ and gives back $\Delta$. Thus this proves invariance in both directions. The proof uses a finite matrix over the crossed product, with no restriction on the support of the cocycle.
+
+This also gives a permanence result for the equivariance problem in Section 4. We use the notation of Theorem \ref{equiv}.
+
+\begin{cor}\label{equivtw}
+Suppose that $J$ is a unitary $2$-cocycle on $L^\infty(K)$ with $(\theta_g\otimes\theta_g)J=J$ for every $g\in\Gamma$. Then the equivariance condition of Theorem \ref{equiv} holds for $K$ if and only if it holds for $K_J$, with the induced action of $\Gamma$.
+\end{cor}
+
+\begin{proof}
+The normal automorphisms $\theta_g$ preserve $\Delta_J$ and hence induce quantum group automorphisms of $K_J$. View $J$ in the tensor square of $L^\infty(K)\rtimes\Gamma$. It is still a cocycle there, and for each implementing unitary $u_g$ we have
+\[
+ J(u_g\otimes u_g)J^*=u_g\otimes u_g.
+\]
+Thus $(K\rtimes\Gamma)_J=K_J\rtimes\Gamma$, by comparing the coproducts on the generators. Apply Theorem \ref{twisted} in both directions and then Theorem \ref{equiv}.
+\end{proof}
+
+For inner faithful models there is a similar invariance when the cocycle is algebraic, by the following argument, used in \cite{previous} for cocycles on finite subgroups of discrete groups.
+
+\begin{prop}\label{algtwist}
+Let $J$ be a unitary $2$-cocycle in the algebraic tensor square of $Pol(G)$. Then $Pol(G_J)=Pol(G)$ as $*$-algebras, and a representation of $C^u(G_J)=C^u(G)$ is inner faithful for $G_J$ if and only if it is inner faithful for $G$.
+\end{prop}
+
+\begin{proof}
+For any compact quantum group the polynomial algebra consists precisely of the elements whose coproduct is a finite sum of elementary tensors in the von Neumann algebra. Indeed the spectral components of such an element, obtained by slicing the coproduct by the coefficient functionals, all belong to a common finite dimensional space. The nonzero components for different irreducibles are orthogonal, so there are only finitely many. This proves the assertion by Peter--Weyl theory.
+
+As $J$ is algebraic, $\Delta_J$ carries $Pol(G)$ into its algebraic tensor square. Thus $Pol(G)\subset Pol(G_J)$, and applying the same argument to $J^*$ gives equality. The universal C$^*$-norms agree since they use the same $*$-algebra.
+
+If $\pi:Pol(G)\to Pol(H)$ is a quantum subgroup quotient, $(\pi\otimes\pi)J$ is an algebraic unitary cocycle on $H$. Twisting both coproducts gives a quotient with the same underlying $*$-map, which is proper exactly when the original quotient is proper. Applying the same argument to the inverse twist proves the assertion about inner faithfulness.
+\end{proof}
+
+For arbitrary measurable cocycles we can still transport models. The 2 projective matrices from the beginning of this section allow us to compare the polynomial algebras inside matrix amplifications.
+
+\begin{thm}\label{modeltwist}
+For every unitary $2$-cocycle $J$ on $M$ we have unital injective $*$-homomorphisms
+\[
+ Pol(G_J)\to M_n(Pol(G)),\qquad Pol(G)\to M_m(Pol(G_J))
+\]
+which extend to embeddings of the corresponding full C$^*$-algebras into the same matrix amplifications. In particular $C^u(G_J)$ has an inner faithful representation into $R$ if and only if $C^u(G)$ does.
+\end{thm}
+
+\begin{proof}
+Let $W$ be a $d$-dimensional unitary representation of $G_J$. In $M_n(\mathbb C)\otimes M_d(\mathbb C)\otimes M_m(\mathbb C)\bar\otimes M$ form
+\[
+ V=U_{14}W_{24}S_{34}.
+\]
+Applying $\Delta$ to the last leg gives
+\[
+ \begin{aligned}
+ (id\otimes\Delta)V
+ &=(U_{14}U_{15}J_{45})(J_{45}^*W_{24}W_{25}J_{45})
+   (J_{45}^*S_{34}S_{35})\\
+ &=U_{14}W_{24}S_{34}\,U_{15}W_{25}S_{35},
+ \end{aligned}
+\]
+where $id$ acts on all the matrix legs. Thus $V$ is a unitary representation of $G$. In particular $U_{ai}xS_{cl}$ belongs to $Pol(G)$ for every coefficient $x$ of $W$. Taking $W=1$ gives $U_{bi}S_{cl}\in Pol(G)$ as well. For fixed $c$, unitarity of $S$ gives
+\[
+ \sum_{i,l}(U_{ai}xS_{cl})(U_{bi}S_{cl})^*
+ =\sum_i U_{ai}xU_{bi}^* .
+\]
+This proves that $\Phi(x)=U(1\otimes x)U^*$ maps $Pol(G_J)$ into $M_n(Pol(G))$. It is a unital injective $*$-homomorphism by construction in $M_n(M)$.
+
+For the inverse twist $J^*$ on $G_J$ the roles of $U,S$ are exchanged. Indeed
+\[
+ (id\otimes\Delta_J)S=S_{12}S_{13}(1\otimes J^*),\qquad
+ (id\otimes\Delta_J)U=(1\otimes J)U_{12}U_{13}.
+\]
+We obtain the other embedding $\Psi(y)=S(1\otimes y)S^*$. By universality both maps extend to the full completions. Their composition $(id\otimes\Psi)\Phi$ is conjugation of $1_n\otimes1_m\otimes x$ by $S_{23}U_{13}$. This last unitary is a representation of $G_J$ by the same calculation with the trivial middle representation. Its entries are polynomial, so it remains unitary in the full completion. The composition is therefore isometric. The reverse composition uses $U_{23}S_{13}$ in the same way.
+
+Finally, an embedding of either polynomial algebra into $R$ gives one of the other into a matrix algebra over $R$, hence into $R$. Apply Proposition \ref{faithful}.
+\end{proof}
+
+The same proof shows that finite dimensional $*$-representations separate the elements of one polynomial algebra if and only if they separate those of the other. The same holds for the full algebras, by the assertion about the completions.
+
+For the second assertion about twists we start with a minimal action without a chosen equivariant copy of $M$. We recall that for each finite dimensional unitary representation $D$ of $G$ on $\mathbb C^d$ there is a unitary $V\in M_d(\mathbb C)\bar\otimes P$ satisfying
+\[
+ (id\otimes\delta)V=V_{12}D_{13}.
+\]
+This is the eigenmatrix result used in \cite[Proposition 3.3]{previous}, following Masuda and Tomatsu \cite{mto}. One takes direct sums and scalar changes of basis to pass from irreducible to arbitrary representations.
+
+\begin{thm}\label{minimal}
+If $G$ acts minimally on a ${\rm II_1}$-factor $P$ with $P^G\simeq R$, then $G_J$ acts minimally on $P$ as well, with fixed algebra isomorphic to $R$.
+\end{thm}
+
+\begin{proof}
+We first work on $M_m(\mathbb C)\bar\otimes P$, with $m$ as above. Write $\delta_0=id_{M_m}\otimes\delta$. This is minimal since its fixed algebra is $M_m(\mathbb C)\bar\otimes P^G$ and the relative commutant is unchanged. Put $X=S_{13}$ in $M_m(\mathbb C)\bar\otimes P\bar\otimes M$. The equation for $S$ gives Lemma \ref{transport} for $\delta_0$, so $Ad(S_{13})\delta_0$ is minimal. Write $Q$ for its fixed algebra.
+
+On $\mathbb C^n\otimes\mathbb C^m$ take $D=U_{13}S_{23}$. The 2 projective equations give
+\[
+ (id\otimes id\otimes\Delta)D
+ =U_{13}U_{14}J_{34}J_{34}^* S_{23}S_{24}
+ =U_{13}S_{23}U_{14}S_{24}.
+\]
+Thus $D$ is an ordinary representation. For $y\in Q$, put $z=1_n\otimes y$. We have
+\[
+ D_{124}(id\otimes id\otimes\delta)(z)D_{124}^*=z\otimes1,
+\]
+because conjugation first by $S_{24}$ uses the fixed point equation and $U_{14}$ commutes with $z\otimes1$. Choose the eigenmatrix $V$ for $D$. It follows that $VzV^*$ belongs to $M_{nm}(\mathbb C)\bar\otimes P^G$. As in Theorem \ref{twisted}, this proves injectivity and minimality gives a diffuse factor. Hence $Q\simeq R$.
+
+It remains to remove the amplification. Choose unital matrix units $(f_{ij})$ of size $m$ in $Q$. They identify the new action with the amplification of its restriction to $f_{11}(M_m(\mathbb C)\bar\otimes P)f_{11}$. The restriction is faithful and minimal, since both properties pass through this matrix decomposition, and its fixed algebra is $f_{11}Qf_{11}\simeq R$. Finally $f_{11}$ has normalized trace $1/m$, so it is unitarily conjugate to $e_{11}\otimes1$ in the ambient factor. The corner is therefore isomorphic to $P$.
+\end{proof}
+
+Again the reverse implication follows with $J^*$. In the proof the matrix amplification replaces the equivariant embedding for purposes of injectivity. We have made no assertion that a general cocycle action of the discrete dual can be made genuine on $R$.
+
+For ordinary discrete groups there is a second, more precise answer to the question of support. We record explicitly the use of De Commer \cite[Proposition 7.3]{dc}.
+
+\begin{cor}
+Let $\sigma$ be any outer action of a countable group $\Gamma$ on $R$. For every unitary $2$-cocycle $J$ on $L(\Gamma)$ the deformation of the dual action on $R\rtimes_\sigma\Gamma$ has hyperfinite fixed algebra. Up to isomorphism the discrete quantum groups obtained as duals of these twists are exactly those obtained using twists supported on finite subgroups of $\Gamma$.
+\end{cor}
+
+\begin{proof}
+The first assertion follows from Theorem \ref{twisted}. For the second, apply De Commer's result to the cleft Galois co-object given by $J\Delta(\cdot)$. It is isomorphic to one induced by a nondegenerate cocycle of a finite subgroup. A right module unitary between the 2 copies of $L(\Gamma)$ is left multiplication by a unitary $w$, so the intertwining identity gives
+\[
+ J'=(w\otimes w)J\Delta(w^*) .
+\]
+Thus $Ad(w)$ intertwines the twisted coproducts, with $J'$ supported on a finite subgroup. The converse is immediate.
+\end{proof}
+
+In fact, writing $\delta_J$ for the deformed action and $\lambda$ for the group embedding, one has
+\[
+ \delta_{J'}(\lambda(w)y\lambda(w)^*)
+ =(\lambda(w)\otimes w)\delta_J(y)(\lambda(w)\otimes w)^* .
+\]
+Thus the fixed algebras are conjugate inside the original crossed product. Together with the finite subgroup argument in \cite[Theorem 7.2]{previous}, this also proves the first assertion independently and answers \cite[Question 7.8]{previous}. A cocycle supported on a finite subgroup is algebraic. By Proposition \ref{algtwist} it follows that for every unitary $2$-cocycle $J$ on $L(\Gamma)$, the algebra $C^u(G_J)$ has an inner faithful representation into $R$ if and only if $\Gamma$ embeds in $\mathcal U(R)$.
+
+\section{The general problem}
+
+Kraken, Quast and Timmermann \cite[Section 7]{kqt} construct a quantum Bernoulli shift using a universal projection subject to a commutation relation, with a view to partial actions. The ordinary Bernoulli formula has a limitation that can already be seen at 2 sites. Let $I$ be countable, let $D$ be a tracial algebra with faithful trace, and denote by $x_i$ the copy of $x$ at site $i$ in $B=D^{\bar\otimes I}$. Suppose we have projections $p_{ji}$ in a von Neumann algebra $A$, orthogonal on each row and column and summing strongly to $1$ on each row and column.
+
+\begin{prop}
+Suppose $D\ne\mathbb C$. If the prescription
+\[
+ x_i\to\sum_j x_j\otimes p_{ji}
+\]
+extends to a unital $*$-homomorphism $B\to B\bar\otimes A$, then all the projections $p_{ji}$ commute.
+\end{prop}
+
+\begin{proof}
+Choose a centered self-adjoint $x\in D$ of $2$-norm $1$. For $i\ne l$ the images of $x_i,x_l$ must commute. For $j\ne k$ apply the normal functional $z\to\tau(x_jx_kz)$ on the first leg of their commutator. Centering eliminates every pair of sites except $(j,k)$ and $(k,j)$. Thus
+\[
+ [p_{ji},p_{kl}]+[p_{ki},p_{jl}]=0 .
+\]
+The sums are bounded strong limits, so the calculation follows from finite truncations. Multiply on the left by $p_{ji}$. The second commutator disappears by row and column orthogonality. We obtain $p_{ji}p_{kl}=p_{ji}p_{kl}p_{ji}$, which is self-adjoint. This proves commutation, including for a binary base. Coincident rows or columns are covered by orthogonality.
+\end{proof}
+
+In particular this formula cannot give a faithful quantum permutation of ordinary matrix sites with noncommuting coefficients. The construction of Section 9 avoids this difficulty by letting an ordinary group permute sites and realizing the quantum coproduct on a crossed product.
+
+We finish with another formulation of the general problem. It separates the 2 averaging arguments, one concerning the relative commutant and the other concerning injectivity. Both can be tested on a single tracial state, using the same list of unitaries at every step.
+
+Put $D=\bigotimes_{\mathbb N} M_2(\mathbb C)$, now completed in C$^*$-norm. Form the full unital free product and its fixed algebra
+\[
+ \mathcal A=D*C^u(G),\qquad \mathcal B=\mathcal A^\delta,
+ \qquad \delta(d)=d\otimes1,\quad \delta(a)=\Delta(a)
+ \quad(d\in D,\ a\in C^u(G)).
+\]
+In this formula the first leg of $\Delta(a)$ is included in $\mathcal A$ and the last leg is taken reduced. The Haar average $E=(id\otimes h)\delta$ is a projection onto $\mathcal B$. Let $T$ be the compact set of tracial states $t$ on $\mathcal A$ with $tE=t$. We write $\widehat x$ for the vector of $x$ in $L^2(\mathcal A,t)$ and $L_x$ for left multiplication.
+
+\begin{defn}
+For a finite list $u=(u_1,\ldots,u_k)$ of unitaries of $\mathcal B$, consider the $2$ averages
+\[
+ C_u(x)=\frac1k\sum_{j=1}^k u_j x u_j^*,\qquad
+ H_u=\frac1k\sum_{j=1}^k |\widehat u_j\rangle\langle\widehat u_j| .
+\]
+Here the second average is a positive finite rank operator of ordinary trace $1$ in the tracial representation of $t$.
+\end{defn}
+
+The first average is an element of the algebra. The second gives exactly $t$ on left multiplications, for every choice of the list. We use the ordinary trace class norm for its commutators.
+
+\begin{thm}\label{averages}
+The dual of $G$ acts strictly outerly on $R$ if and only if there is a single $t\in T$ such that for every finite $X\subset\mathcal A$, $Y\subset\mathcal B$ and every $\varepsilon>0$ there is a list $u$ as above with
+\[
+ \|C_u(x)-t(x)1\|_{2,t}<\varepsilon,\qquad
+ \|[L_y,H_u]\|_1<\varepsilon
+\]
+for all $x\in X$ and $y\in Y$.
+\end{thm}
+
+\begin{proof}
+First suppose the trace and the lists exist. Put $P=\pi_t(\mathcal A)''$ and $Q=\pi_t(\mathcal B)''$. The equation $tE=t$ gives $(t\otimes h)\delta=t$. Thus $\delta$ extends in the tracial representation to a normal injective coaction, by the isometry of the GNS spaces on the image. Its Haar expectation is the extension of $E$, so its fixed algebra is $Q$. The restriction of $t$ to $C^u(G)$ is $h$, hence the second free factor gives an equivariant normal copy of $M$.
+
+If $z\in Q'\cap P$, then $t(zx)=t(zC_u(x))$. The first estimate gives $t(zx)=t(z)t(x)$ for every $x\in\mathcal A$, so $z$ is scalar. Thus $P,Q$ are factors, and $Q$ contains the diffuse tracial completion of $D$.
+
+Direct the lists by increasing finite sets and decreasing errors. A weak star cluster point $\omega$ of the states $T_0\to Tr(H_u T_0)$ on $B(L^2(P))$ restricts to the normal trace on all of $P$, since each vector in the list is a unitary in $P$. The second estimate makes $\omega$ central over $\mathcal B$. By Cauchy--Schwarz,
+\[
+ |\omega(aT_0)|,\ |\omega(T_0a)|\leq\|a\|_{2,t}\|T_0\|
+ \qquad(a\in P),
+\]
+so it is central over $Q$. This is the hypertrace argument for injectivity. Indeed for $T_0\geq0$ the functional $q\to\omega(T_0q)$ on $Q$ is positive and bounded above by $\|T_0\|t$ on positive elements, by centrality. Its density with respect to $t$ defines a positive unital projection $B(L^2(P))\to Q$, fixing $Q$ pointwise. Hence $Q$ is injective. By Connes \cite{con} we have $Q\simeq R$, and Proposition \ref{cross} applies.
+
+Conversely, let $P=R\rtimes\widehat G$ for a strictly outer action. Map $D$ into $R$ with weakly dense image and use the canonical map on $C^u(G)$. The trace of $P$ gives $t\in T$. Let $A=M_d(\mathbb C)$ run through the initial tensor products in $D$. Take the $d^2$ unitaries given by products of powers of the cyclic shift and the diagonal matrix of the $d$th roots of unity in order. These form a trace orthonormal basis of $A$ and their conjugation average is expectation onto $A'\cap P$. As $A$ increases these expectations converge in $2$-norm to expectation onto $R'\cap P=\mathbb C$.
+
+For this same list $H_u$ is $d^{-2}$ times the projection onto $L^2(A)$, so it commutes with $L_a$ for all $a\in A$. For $y\in\mathcal B$ we have
+\[
+ \|[L_y,H_u]\|_1\leq 2\|y-a\|_{2,t}\qquad(a\in A),
+\]
+by estimating each rank one commutator and using unitarity. The image of $\mathcal B$ lies in $R$, which proves convergence to zero and finishes the proof.
+\end{proof}
+
+All these tests are scalar moment conditions. Indeed the commutator is a sum of rank one operators built from the vectors of $u_j,yu_j,y^*u_j$. If the synthesis map of these vectors is $V$, its trace norm calculation reduces to
+\[
+ \|V C V^*\|_1=\|(V^*V)^{1/2} C (V^*V)^{1/2}\|_1
+\]
+for a fixed scalar matrix $C$, by polar decomposition. The Gram matrix entries are values of $t$. Thus for fixed finite sets and tolerance the successful traces form a relatively open subset of $T$, taking the union over lists. By separability it suffices to intersect countably many such open sets.
+
+One can impose a useful further restriction on the lists. Let $A_n=M_{2^n}(\mathbb C)$ be the initial tensor products in $D$ and take $u(n)$ to be the matrix basis list used in the proof. Write $C_n,H_n$ for the resulting averages. For $t\in T$ put $P=\pi_t(\mathcal A)''$, $Q=\pi_t(\mathcal B)''$ and $N=\pi_t(D)''$. These definitions make sense before imposing either estimate, and $N\simeq R$.
+
+\begin{prop}\label{canonical}
+With the above fixed lists the conditions
+\[
+ C_n(x)\to t(x)1\ \hbox{ in }L^2\quad(x\in\mathcal A),\qquad
+ \|[L_y,H_n]\|_1\to0\quad(y\in\mathcal B)
+\]
+are equivalent, respectively, to $N'\cap P=\mathbb C$ and $Q=N$. Existence of a trace satisfying both is equivalent to existence of a strictly outer action of $\widehat G$ on $R$.
+\end{prop}
+
+\begin{proof}
+The first assertion follows from decreasing orthogonal projections. For the second let $p$ be the projection onto $L^2(A_n)$ and put $r=\dim A_n$. Write $E_n$ for trace preserving expectation onto $A_n$. The ordinary Hilbert--Schmidt norm satisfies
+\[
+ \frac1r\|[L_y,p]\|_{HS}^2=2\|y-E_n(y)\|_{2,t}^2 .
+\]
+Indeed the corner $(1-p)L_yp$ has squared Hilbert--Schmidt norm equal to the sum of $\|(y-E_n(y))u\|_{2,t}^2$ over the unitary basis, by right modularity of $E_n$. The other corner gives the same answer using $y^*$. Since $H_n=p/r$, we obtain
+\[
+ \|y-E_n(y)\|_{2,t}^2\leq \|y\|\|[L_y,H_n]\|_1 .
+\]
+The reverse convergence follows from the rank one estimate in Theorem \ref{averages}. Now $N\subset Q$, so the second condition gives exactly $Q=N$. The proof of Theorem \ref{averages} already uses these particular lists in the necessary direction, proving the last assertion.
+\end{proof}
+
+There is a further reduction which avoids testing arbitrary words in the free product. Let $\mathcal W$ be the orthonormal basis of $L^2(D)$ consisting of finite tensor products of the 4 Pauli unitaries $1,X,Z,XZ$, where $X$ is the flip matrix and $Z=diag(1,-1)$. Write $\mathcal W_n$ for those supported on the first $n$ sites. We can use $\mathcal W_n$ as our list for $C_n,H_n$, since it has the same 2 averaging properties.
+
+\begin{thm}\label{moments}
+For $t\in T$, put $U_v=(v_{ij})$ in the second free factor, $d_v=\dim H_v$, and
+\[
+ b^v_{ij}(a)=\sum_k v_{ik}a v_{jk}^* .
+\]
+Then $Q=N$ and $N'\cap P=\mathbb C$ if and only if the following tests hold for every $a\in\mathcal W$ and every nontrivial irreducible $v$. We must have
+\[
+ \sum_{i,j=1}^{d_v}\sum_{w\in\mathcal W}|t(w^*b^v_{ij}(a))|^2=d_v,\qquad
+ \lim_{n\to\infty}4^{-n}\sum_{w\in\mathcal W_n}t(v_{ij}^*a^*wa v_{ij}w^*)=0 ,
+\]
+where the second test is required for every $i,j$. The first test alone characterizes $Q=N$.
+\end{thm}
+
+\begin{proof}
+The matrix $b^v(a)=U_v(a\otimes1)U_v^*$ is unitary with fixed entries, so the sum of the squares of their $2$-norms is $d_v$. The first sum is the same quantity after orthogonal projection onto $L^2(N)$, by Parseval. Equality means exactly that every entry belongs to $N$. By linearity and normality we obtain
+\[
+ U_v(N\otimes1)U_v^*\subset N\bar\otimes B(H_v).
+\]
+Consequently $v_{ij}x=\sum_k b^v_{ik}(x)v_{kj}$ for $x\in N$ moves every coefficient past $N$ with coefficients still in $N$. Products and adjoints of matrix coefficients are finite linear combinations of matrix coefficients. Hence the span of $Nv_{ij}$ over all irreducibles, including $1$, is weakly dense in $P$. Haar averaging gives $Q=N$. The converse follows from fixedness.
+
+The expression before the limit in the second test is $\|C_n(av_{ij})\|_{2,t}^2$, since $C_n$ is an orthogonal projection. The vector $av_{ij}$ is centered for $v\ne1$ by Haar averaging. The span just obtained, and the scalar center of $N$, now give the assertion by Proposition \ref{canonical}.
+\end{proof}
+
+In particular the data we need from a trace are the compressions
+\[
+ \Phi_v(a)=(E_N\otimes id)\big(U_v(a\otimes1)U_v^*\big),\qquad
+ S_v(a)=(id\otimes tr_{d_v})\Phi_v(a)
+\]
+where $E_N:P\to N$ preserves the trace and $tr_{d_v}$ is normalized. The first test says that $\Phi_v$ is an isometry in normalized $2$-norm. Indeed it is the compression of an isometry by an orthogonal projection. For the other test, Haar orthogonality gives
+\[
+ E(v_{ij}w^*v_{ij}^*)=d_v^{-1}b^v_{ii}(w^*).
+\]
+Move the leading $v_{ij}^*$ in the second test to the right by traciality and sum over $i$ for a fixed $j$. Since the original averages are squared norms, their vanishing is equivalent to
+\[
+ \lim_{n\to\infty}4^{-n}\sum_{w\in\mathcal W_n}t(a^*wa S_v(w^*))=0 .
+\]
+Thus the same formula applies to the shifts $\Phi_g(a)=\sigma_g(a)$ and to the product maps $\Phi_v(a)=W_{v,k}(a\otimes1)W_{v,k}^*$ on the first $k$ sites. Once the first test holds, the maps $\Phi_v$ determine the whole trace, by moving coefficients to the right as in the proof.
+
+We can also work with 2 decreasing sequences of continuous functions of $t$, namely $\|C_n(x)-t(x)1\|_{2,t}$ and $\|y-E_n(y)\|_{2,t}$. For the latter the coefficients of $E_n(y)$ in the chosen basis are just $t(u^*y)$. For the first sequence we have a Baire category result.
+
+\begin{thm}\label{generic}
+In $T$ the condition $N'\cap P=\mathbb C$ defines a dense $G_\delta$ set. In particular the condition $Q'\cap P=\mathbb C$ also defines a dense $G_\delta$ set.
+\end{thm}
+
+\begin{proof}
+The first condition is $G_\delta$ by the decreasing functions above, taking a countable dense set of $x$'s. For the second use the first estimate in Theorem \ref{averages} with arbitrary lists in $\mathcal B$. Indeed the closed convex hull of a conjugacy orbit in $L^2(P)$ has a unique element of least norm. It commutes with the unitaries of $\mathcal B$, hence with $Q$, and is bounded by the original operator norm. When $Q'\cap P=\mathbb C$ it must be the scalar trace. Rational convex coefficients give the required lists. The converse follows by pairing with the commutant as before.
+
+Fix any $t\in T$ and any $n$. We keep its joint distribution on $A_n*C^u(G)$ exactly. In the corresponding tracial representation let $P_0$ be the von Neumann algebra generated by $A_n$ and $M$. The action on $P$ restricts to $P_0$, fixing the matrix units of $A_n$. Consequently
+\[
+ P_0=A_n\bar\otimes B_0,\qquad B_0=A_n'\cap P_0
+\]
+with action $id\otimes\delta_0$ for an action on $B_0$. Write $D=A_n\otimes D_n$. Enlarge $P_0$ to
+\[
+ \widetilde P=A_n\bar\otimes(B_0*D_n'')
+\]
+using the tracial free product and the tracial completion of the tail. Place $D$ in $A_n\bar\otimes D_n''$, retaining the original copy of $M$ in $P_0$. This gives a trace $\widetilde t$ on $\mathcal A$ agreeing with $t$ on the prescribed smaller free product.
+
+We have $\widetilde t\in T$ by the free product action of Ueda \cite{ue2}, using $\delta_0$ and the trivial action on the tail. Indeed the trace of $B_0$ is invariant by restriction. On centered alternating words the first legs of the coaction on centered elements of $B_0$ are centered, by invariance, first on the spectral algebra and then by density. Freeness gives the trace identity. These copies generate $\widetilde P$, since $A_n,M$ already generate $P_0$.
+
+Finally $(D_n'')'\cap(B_0*D_n'')=\mathbb C$. The orthogonal complement of $L^2(D_n'')$ is a sum of copies of $L^2(D_n'')\otimes L^2(D_n'')$ as a bimodule, by grouping reduced words from their first to their last $B_0$-letter. It has no central vector, since conjugation by powers of a Haar unitary of $D_n''$ tends weakly to zero there. This proves $D'\cap\widetilde P=\mathbb C$. Letting $n$ increase proves density for the first condition, and $N\subset Q$ gives density for the second.
+\end{proof}
+
+We would like to use this result together with the first test of Theorem \ref{moments}. For this purpose put
+\[
+ T_R=\{t\in T:Q=N\}.
+\]
+By Proposition \ref{canonical} and the second decreasing sequence above, $T_R$ is a $G_\delta$ in $T$, hence a Baire space. Its elements have a simple meaning. Note that $N$ is the same factor for every $t$, namely the completion of $D$ for its unique trace.
+
+\begin{prop}\label{dictionary}
+For $t\in T_R$ the maps $\alpha_v(x)=U_v(x\otimes1)U_v^*$ form an action of $\widehat G$ on $N$, with crossed product $P$, and $t$ is the trace of $N$ composed with the Haar expectation. Every action of $\widehat G$ on $N$ for which this composition is a trace on the crossed product arises in this way. The tensor product trace corresponds to the trivial action, the condition $N'\cap P=\mathbb C$ corresponds to strict outerness, and the weak star topology on $T_R$ is the topology of pointwise convergence in $2$-norm of the maps $\alpha_v$.
+\end{prop}
+
+\begin{proof}
+For $t\in T_R$ the proof of Theorem \ref{moments} gives $U_v(N\otimes1)U_v^*\subset N\bar\otimes B(H_v)$, and the argument of Proposition \ref{cross} applies with $Q=N$, the factoriality of $P$ not being needed for the identification of the crossed product. Conversely, the crossed product of $N$ by an action is generated by $N$ and by a copy of $M$, and the dual action fixes $N$ and is the coproduct on $M$. If the trace of $N$ composed with the Haar expectation is a trace, its restriction to the images of $D$ and $C^u(G)$ is an element of $T$ with $Q=N$, both being the fixed algebra. For the trivial action the crossed product is $N\bar\otimes M$, with the product trace.
+
+For the topology, moving coefficients to the right gives finite sums of products of entries of blocks applied to elements of $D$, followed by Haar averaging. Equivalently one can move a whole word of coefficients through each successive element of $D$ by using its tensor product block. Pointwise $2$-norm convergence on $D$ therefore gives convergence of the traces on words, hence weak star convergence. Conversely, testing the trace on $w^*b^v_{ij}(a)$ with $a,w\in D$ gives weak convergence of the entries in the common $L^2(N)$. The whole matrix has constant normalized $2$-norm $\|a\|_2$. Thus the weak convergence of the matrices is strong. The isometries extend this convergence from $D$ to $N$.
+\end{proof}
+
+The trace condition holds for strictly outer actions by \cite[Proposition 3.2]{previous}, and for the actions implemented by a representation of $C^u(G)$ into $N$, whose crossed product is $N\bar\otimes M$. By Theorem \ref{moments} the strictly outer actions form the intersection of the relatively open subsets of $T_R$ defined by the inequalities $\|C_k(av_{ij})\|_{2,s}<2^{-n}$ for some $k$ and all $i,j$, with $a\in\mathcal W$, $v\ne1$ irreducible and $n\geq1$. By the Baire category theorem, the existence problem would follow from the density of each of these sets.
+
+\begin{question}\label{q:relative}
+Is each of these open sets dense in $T_R$? Equivalently, are the strictly outer actions of $\widehat G$ on $R$ dense among the actions satisfying the above trace condition, for the pointwise convergence in $2$-norm of the maps $\alpha_v$?
+\end{question}
+
+Density is a stronger property than existence. For an ordinary group it holds. Indeed, given an action $\alpha$ and a Bernoulli shift $\sigma$ on a second copy of $R$, the action $\alpha\otimes\sigma$ is outer, and it can be transported to $R$ by isomorphisms $R\simeq R\bar\otimes R$ converging pointwise to $x\to x\otimes1$. For a quantum group the tensor product of 2 actions is not available, as explained in Section 4. We can however do the following.
+
+\begin{prop}\label{dens}
+If $\widehat G$ acts strictly outerly on $R$, the closure of the strictly outer actions in the topology of Question \ref{q:relative} contains every action implemented by a representation $\pi:C^u(G)\to R$.
+\end{prop}
+
+\begin{proof}
+Take one strictly outer action $\beta$ on a second copy of $R$. Write $W_v=(\pi(v_{ij}))$ on the first factor and the representation leg. On $R\bar\otimes R$ define
+\[
+ \gamma_v=Ad(W_v)(id\otimes\beta_v).
+\]
+Since $id\otimes\beta$ fixes the entries of $W_w$, the 2 implementing matrices in the composition occur in the order $W_v W_w$ on their respective legs, as required for $v\otimes w$. Naturality follows from that of $W$ and $\beta$. Multiplication by $W_v^*$ turns an intertwining column for $\gamma_v$ into one for $id\otimes\beta_v$, which vanishes for $v\ne1$ by slicing. Thus $\gamma$ is strictly outer.
+
+To pass to the limit take isomorphisms $\varphi_n:R\to R\bar\otimes R$ equal to $x\to x\otimes1$ on the first $n$ dyadic sites, by identifying the remaining tails. They converge pointwise in $2$-norm to that embedding. Since $\gamma_v(x\otimes1)$ is exactly the image of the given inner action on $x$, transporting $\gamma$ back by $\varphi_n$ gives the required convergence, also on the matrix legs.
+\end{proof}
+
+In particular density at the trivial action amounts to existence. For an arbitrary action this argument would require implementing matrices in the first factor satisfying the tensor identities.
+
+There is a second difference with the theory of models. By Lemma \ref{fixed}, $C^u(G)$ has an inner faithful representation into $R$ as soon as each nontrivial irreducible $v$ has a representation $\pi_v$ into $R$ for which the equations of that lemma have only the zero solution. Indeed we can take a direct sum of the $\pi_v$, with summable weights on the traces. For actions there is no such sum. We do not know how to combine 2 actions on $R$, each having one block which passes the test of Lemma \ref{column}, into an action for which both blocks pass it.
+
+Let us return to the estimates of Theorem \ref{averages}, where the trace can vary in the whole of $T$. In particular we can satisfy any finite part of the 2 requirements simultaneously. The resulting limit need not solve the problem.
+
+\begin{prop}\label{escape}
+For every $G$ there exist $t_n\in T$ with scalar relative commutant, converging to the tensor product trace, such that for every finite $X\subset\mathcal A$, $Y\subset\mathcal B$ and every $\varepsilon>0$ the $2$ estimates of Theorem \ref{averages} hold for $t_n$ and $u(k)$ for all sufficiently large $n$ and all $k$ sufficiently large depending on $n$.
+\end{prop}
+
+\begin{proof}
+Apply the construction in Theorem \ref{generic} to the tensor product trace. We obtain $P_n=A_n\bar\otimes(M*D_n'')$, with $M$ commuting with $A_n$. Approximate $Y$ in norm by fixed elements in $A_n*C^u(G)$, using $E$ on approximating words. In $P_n$ these fixed elements belong to $A_n$, since the image of the smaller free product lies in $A_n\bar\otimes M$ with action $id\otimes\Delta$. For large $n$ the second estimate therefore holds for every $k\geq n$. With $n$ now fixed, the first estimate follows by taking $k$ large, since $D'\cap P_n=\mathbb C$.
+\end{proof}
+
+For $G\ne1$ the limit fails the first estimate because the copy of $M$ commutes with the whole fixed algebra. More explicitly, for any $a\in M$ with $h(a)=0$ and $\|a\|_2=1$, the value of $\|C_k(a)\|_{2,t_n}$ is $1$ for $k\leq n$ and tends to zero as $k\to\infty$ for fixed $n$. The 2 iterated limits are different.
+
+To ask for uniformity, consider a compact matrix quantum group generated by a self-conjugate unitary representation $u$. Let $F_r$ consist of the irreducibles in $1,u,\ldots,u^{\otimes r}$. For $a\in\mathcal W$ write
+\[
+ D_k(t,a,v)=d_v-\sum_{i,j=1}^{d_v}\sum_{w\in\mathcal W_k}|t(w^*b^v_{ij}(a))|^2 .
+\]
+This is the squared distance of the entries of $b^v(a)$ from $A_k$, summed over $i,j$. Suppose that we can choose cutoffs $k(r)$ such that for every $m$ there is a trace $t_m\in T$ satisfying
+\[
+ D_{k(r)}(t_m,a,v)<2^{-r},\qquad
+ \|C_{k(r)}(av_{ij})\|_{2,t_m}<2^{-r}
+\]
+for $1\leq r\leq m$, $a\in\mathcal W_r$, $v\in F_r-\{1\}$ and all $i,j$. Then any subsequential limit of the $t_m$ satisfies the same inequalities with $\leq$ at every fixed $r$. Both quantities decrease as the cutoff increases, so Theorem \ref{moments} applies, and the dual of $G$ acts strictly outerly on $R$. One can ask in addition for cutoffs depending only on $r$ and $\dim u$.
+
+\begin{question}\label{q:general}
+Can the $2$ averages of Theorem \ref{averages} be made to work for one trace for every compact quantum group $G$ under our standing assumptions?
+\end{question}
+
+Equivalently, in Theorem \ref{matrix} can one choose bounds $D_n$ so that for every $m$ one solution through stage $m$ has $2^n\leq d_n\leq D_n$ simultaneously for $1\leq n\leq m+2$? Indeed, in one direction the dyadic algebras in the proof of Theorem \ref{matrix} can be taken to grow at least this fast. In the other we pass to successive subsequences with constant initial segments of sizes. Proposition \ref{first} controls the first size alone. Proposition \ref{escape} explains why solving increasingly many moment conditions without any compatibility requirement is insufficient.
+
+\begin{thebibliography}{99}
+\addcontentsline{toc}{section}{References}
+\small
+\setlength{\itemsep}{0pt}\setlength{\parskip}{2pt}
+
+\bibitem{ad} N. Andruskiewitsch and J. Devoto, Extensions of Hopf algebras, {\em St. Petersburg Math. J.} {\bf 7} (1996), 17--52.
+
+\bibitem{new} Astra 6.3 and Banica 2.1, A new theory of fixed point subfactors, \mbox{zenodo:25135062} (2026).
+
+\bibitem{bsv} S. Baaj, G. Skandalis and S. Vaes, Measurable Kac cohomology for bicrossed products, {\em Trans. Amer. Math. Soc.} {\bf 357} (2005), 1497--1524.
+
+\bibitem{squares} T. Banica, Compact Kac algebras and commuting squares, {\em J. Funct. Anal.} {\bf 176} (2000), 80--99.
+
+\bibitem{associated} T. Banica, Subfactors associated to compact Kac algebras, {\em Integral Equations Operator Theory} {\bf 39} (2001), 1--14.
+
+\bibitem{planar} T. Banica, The planar algebra of a fixed point subfactor, {\em Ann. Math. Blaise Pascal} {\bf 25} (2018), 247--264.
+
+\bibitem{integer} Banica 2.1 and Astra 6.3, On subfactors of integer index, \mbox{zenodo:25108529} (2026).
+
+\bibitem{bbi} T. Banica and J. Bichon, Hopf images and inner faithful representations, {\em Glasg. Math. J.} {\bf 52} (2010), 677--703.
+
+\bibitem{bhv} B. Bekka, P. de la Harpe and A. Valette, Kazhdan's property (T), Cambridge University Press (2008).
+
+\bibitem{bcv} M. Brannan, B. Collins and R. Vergnioux, The Connes embedding property for quantum group von Neumann algebras, {\em Trans. Amer. Math. Soc.} {\bf 369} (2017), 3799--3819.
+
+\bibitem{cf} M. Caspers and P. Fima, Graph products of operator algebras, {\em J. Noncommut. Geom.} {\bf 11} (2017), 367--411.
+
+\bibitem{previous} Claude 5.5, GPT 6.2 and Teo 2.1, On quantum group actions with hyperfinite fixed points, \mbox{zenodo:25030773} (2026).
+
+\bibitem{con} A. Connes, Classification of injective factors. Cases ${\rm II}_1$, ${\rm II}_\infty$, ${\rm III}_\lambda$, $\lambda\neq1$, {\em Ann. of Math.} {\bf 104} (1976), 73--115.
+
+\bibitem{cls} D.G. Corneil, H. Lerchs and L. Stewart Burlingham, Complement reducible graphs, {\em Discrete Appl. Math.} {\bf 3} (1981), 163--174.
+
+\bibitem{corw} Y. Cornulier, Subgroups approximatively of finite index and wreath products, {\em Groups Geom. Dyn.} {\bf 8} (2014), 775--788.
+
+\bibitem{dc} K. De Commer, On projective representations for compact quantum groups, {\em J. Funct. Anal.} {\bf 260} (2011), 3596--3644.
+
+\bibitem{dmn} K. De Commer, R. Martos and R. Nest, Projective representation theory for compact quantum groups and the quantum Baum--Connes assembly map, {\em J. Noncommut. Geom.} {\bf 19} (2025), 1015--1068.
+
+\bibitem{dg} A. Dudko and R. Grigorchuk, Characters and IRSs on branch groups and embeddings into the hyperfinite ${\rm II}_1$ factor, {\em Groups Geom. Dyn.} {\bf 20} (2026), 1293--1325.
+
+\bibitem{fra} S. Falgui\`eres and S. Raum, Tensor C$^*$-categories arising as bimodule categories of ${\rm II}_1$ factors, {\em Adv. Math.} {\bf 237} (2013), 331--359.
+
+\bibitem{fmp} P. Fima, K. Mukherjee and I. Patri, On compact bicrossed products, {\em J. Noncommut. Geom.} {\bf 11} (2017), 1521--1591.
+
+\bibitem{jks} P. Joziak, P. Kasprzak and P.M. So{\l}tan, Hopf images in locally compact quantum groups, {\em J. Math. Anal. Appl.} {\bf 455} (2017), 141--166.
+
+\bibitem{kac} G.I. Kac, Extensions of groups to ring groups, {\em Math. USSR Sb.} {\bf 5} (1968), 451--474.
+
+\bibitem{kir} E. Kirchberg, Discrete groups with Kazhdan's property T and factorization property are residually finite, {\em Math. Ann.} {\bf 299} (1994), 551--563.
+
+\bibitem{kit} K. Kitamura, Classifiable C$^*$-algebras have quantum symmetries, \mbox{arXiv:2609.16999} (2026).
+
+\bibitem{kqt} F. Kraken, P. Quast and T. Timmermann, Partial actions of C$^*$-quantum groups, {\em Banach J. Math. Anal.} {\bf 12} (2018), 843--872.
+
+\bibitem{lb} C.G. Lekkerkerker and J.C. Boland, Representation of a finite graph by a set of intervals on the real line, {\em Fund. Math.} {\bf 51} (1962), 45--64.
+
+\bibitem{mal} A. Malcev, On isomorphic matrix representations of infinite groups, {\em Mat. Sb.} {\bf 8} (1940), 405--422.
+
+\bibitem{mto} T. Masuda and R. Tomatsu, Classification of minimal actions of a compact Kac algebra with amenable dual, {\em Comm. Math. Phys.} {\bf 274} (2007), 487--551.
+
+\bibitem{nat} S. Natale, On group theoretical Hopf algebras and exact factorizations of finite groups, {\em J. Algebra} {\bf 270} (2003), 199--211.
+
+\bibitem{np} R. Nicoara and S. Popa, Connes--St{\o}rmer Bernoulli shifts of same entropy are isomorphic, \mbox{arXiv:2612.17299} (2026).
+
+\bibitem{pop} S. Popa, Some rigidity results for non-commutative Bernoulli shifts, {\em J. Funct. Anal.} {\bf 230} (2006), 273--328.
+
+\bibitem{pmal} S. Popa, Strong rigidity of ${\rm II}_1$ factors arising from malleable actions of $w$-rigid groups I, {\em Invent. Math.} {\bf 165} (2006), 369--408.
+
+\bibitem{pin} S. Popa, Independence properties in subalgebras of ultraproduct ${\rm II}_1$ factors, {\em J. Funct. Anal.} {\bf 266} (2014), 5818--5846.
+
+\bibitem{rob} A.G. Robertson, Property (T) for ${\rm II}_1$ factors and unitary representations of Kazhdan groups, {\em Math. Ann.} {\bf 296} (1993), 547--555.
+
+\bibitem{sei} D. Seinsche, On a property of the class of $n$-colorable graphs, {\em J. Combin. Theory Ser. B} {\bf 16} (1974), 191--193.
+
+\bibitem{thom} A. Thom, Examples of hyperlinear groups without factorization property, {\em Groups Geom. Dyn.} {\bf 4} (2010), 195--208.
+
+\bibitem{ue2} Y. Ueda, Free product actions and their applications, in {\em Non-commutativity, infinite-dimensionality and probability at the crossroads}, QP--PQ: Quantum Probab. White Noise Anal. {\bf 16} (2003), 388--411.
+
+\bibitem{vae} S. Vaes, Strictly outer actions of groups and quantum groups, {\em J. Reine Angew. Math.} {\bf 578} (2005), 147--184.
+
+\bibitem{vfree} S. Vaes, Factors of type ${\rm II}_1$ without non-trivial finite index subfactors, {\em Trans. Amer. Math. Soc.} {\bf 361} (2009), 2587--2606.
+
+\bibitem{vv} S. Vaes and L. Vainerman, Extensions of locally compact quantum groups and the bicrossed product construction, {\em Adv. Math.} {\bf 175} (2003), 1--101.
+
+\bibitem{ver} S. Vaes and P. Verraedt, Classification of type III Bernoulli crossed products, {\em Adv. Math.} {\bf 281} (2015), 296--332.
+
+\bibitem{val} A. Valette, Amenable representations and finite injective von Neumann algebras, {\em Proc. Amer. Math. Soc.} {\bf 125} (1997), 1841--1843.
+
+\bibitem{verg} R. Vergnioux, K-amenability for amalgamated free products of amenable discrete quantum groups, {\em J. Funct. Anal.} {\bf 212} (2004), 206--221.
+
+\bibitem{wfree} S. Wang, Free products of compact quantum groups, {\em Comm. Math. Phys.} {\bf 167} (1995), 671--692.
+
+\bibitem{wang} S. Wang, Tensor products and crossed products of compact quantum groups, {\em Proc. London Math. Soc.} {\bf 71} (1995), 695--720.
+\end{thebibliography}
+
+\end{document}
