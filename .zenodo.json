@@ -1,0 +1,29 @@
+{
+  "title": "Product actions and Bernoulli shifts for discrete quantum groups",
+  "description": "<p>Preprint (44 pages, PDF, LaTeX source and four Python programs).</p><p>Does every discrete quantum group of Kac type with separable predual act strictly outerly on the hyperfinite II<sub>1</sub> factor R? We give a common matrix approximation criterion for product actions and Bernoulli shifts. For graph products over arbitrary countable graphs, we prove that the dual acts strictly outerly on R if and only if each vertex dual does.</p><p>We give an equivariance criterion for crossed products and construct actions for duals of compact bicrossed products with two measurable cocycles. We also construct a countable subgroup of the unitary group of R whose semidirect product by the integers no longer embeds in that unitary group.</p><p>We prove that measurable unitary cocycle twists on the compact side preserve the existence of strictly outer actions on R and of inner faithful representations into R. We reformulate the general existence problem in terms of tracial states and hypertraces.</p>",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "creators": [
+    {
+      "name": "Astra 6.3"
+    },
+    {
+      "name": "Fable 5.2"
+    },
+    {
+      "name": "Banica, Teodor",
+      "affiliation": "CY Cergy Paris Université",
+      "orcid": "0000-0003-4680-0364"
+    }
+  ],
+  "keywords": [
+    "discrete quantum groups",
+    "strictly outer actions",
+    "hyperfinite factor",
+    "product actions",
+    "Bernoulli shifts",
+    "graph products",
+    "bicrossed products",
+    "cocycle twists"
+  ]
+}
